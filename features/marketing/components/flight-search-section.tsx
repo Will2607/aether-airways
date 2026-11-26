@@ -5,9 +5,9 @@ import { FlightSearchPanel } from "@/features/flights/components/flight-search-p
 export function FlightSearchSection() {
   return (
     <section
-      id="search"
+      id="flight-search"
       aria-labelledby="search-heading"
-      className="relative bg-card py-16 lg:py-24 border-b border-neutral-800/60"
+      className="relative scroll-mt-20 bg-card py-16 lg:scroll-mt-24 lg:py-24 border-b border-neutral-800/60"
     >
       {/* Subtle top glow */}
       <div

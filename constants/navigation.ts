@@ -3,10 +3,12 @@ export interface NavLink {
   href: string;
 }
 
+export const FLIGHT_SEARCH_HREF = "/#flight-search";
+
 export const NAV_LINKS: NavLink[] = [
-  { label: "Flights",        href: "/flights"        },
-  { label: "Destinations",   href: "/destinations"   },
-  { label: "Offers",         href: "/offers"         },
+  { label: "Flights",        href: FLIGHT_SEARCH_HREF },
+  { label: "Destinations",   href: "/#destinations"  },
+  { label: "Offers",         href: "/#offers"        },
   { label: "Flight Status",  href: "/flight-status"  },
   { label: "Check-in",       href: "/check-in"       },
   { label: "My Trips",       href: "/my-trips"       },

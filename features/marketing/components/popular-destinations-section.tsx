@@ -10,9 +10,11 @@ import { DestinationCard } from "./destination-card";
 export function PopularDestinationsSection() {
   return (
     <Section
+      id="destinations"
       background="surface"
       padding="md"
       aria-labelledby="destinations-heading"
+      className="scroll-mt-20 lg:scroll-mt-24"
     >
       <Container size="xl">
         {/* Header */}

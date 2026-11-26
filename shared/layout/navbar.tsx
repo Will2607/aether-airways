@@ -1,19 +1,38 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useScroll } from "@/hooks/use-scroll";
-import { NAV_LINKS } from "@/constants/navigation";
-import { MenuIcon, GlobeIcon } from "@/shared/icons";
+import { FLIGHT_SEARCH_HREF, NAV_LINKS } from "@/constants/navigation";
+import { MenuIcon } from "@/shared/icons";
 import { buttonVariants } from "@/shared/ui/button";
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
+import { LanguageMenu } from "./language-menu";
+import { AccountAccessModal } from "./account-access-modal";
 
-export function Navbar() {
+interface NavbarProps {
+  /** Overlay stays transparent over the hero. Solid keeps the scrolled surface on internal pages. */
+  variant?: "overlay" | "solid";
+}
+
+export function Navbar({ variant = "overlay" }: NavbarProps) {
   const { scrolled } = useScroll(60);
+  const solid = variant === "solid" || scrolled;
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const loginRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLButtonElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+  const closeAccount = useCallback(() => setAccountOpen(false), []);
+
+  function openAccount(trigger: HTMLElement | null) {
+    returnFocusRef.current = trigger;
+    setMobileOpen(false);
+    setAccountOpen(true);
+  }
 
   return (
     <>
@@ -30,8 +49,8 @@ export function Navbar() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: [0, 0, 0.2, 1] }}
         className={cn(
-          "fixed top-0 inset-x-0 z-30 transition-all duration-300",
-          scrolled
+          "fixed top-0 inset-x-0 z-30 transition-all duration-300 print:hidden",
+          solid
             ? "bg-surface/90 backdrop-blur-xl border-b border-neutral-800/60 shadow-[0_1px_20px_rgba(0,0,0,0.4)]"
             : "bg-transparent"
         )}
@@ -54,36 +73,34 @@ export function Navbar() {
               ))}
             </nav>
 
-            {/* Desktop right side */}
-            <div className="hidden lg:flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 text-sm transition-colors"
-                aria-label="Change language"
-              >
-                <GlobeIcon className="h-4 w-4" aria-hidden="true" />
-                <span className="text-sm">EN</span>
-              </button>
+            <div className="flex items-center gap-2 shrink-0">
+              <LanguageMenu />
 
-              <Link
-                href="/auth/login"
-                className={buttonVariants({ variant: "ghost", size: "sm" })}
-              >
-                Login
-              </Link>
+              <div className="hidden lg:flex items-center gap-2">
+                <button
+                  ref={loginRef}
+                  type="button"
+                  className={buttonVariants({ variant: "ghost", size: "sm" })}
+                  aria-haspopup="dialog"
+                  aria-expanded={accountOpen}
+                  onClick={() => openAccount(loginRef.current)}
+                >
+                  Login
+                </button>
 
-              <Link
-                href="/flights"
-                className={buttonVariants({ variant: "primary", size: "sm" })}
-              >
-                Book now
-              </Link>
-            </div>
+                <Link
+                  href={FLIGHT_SEARCH_HREF}
+                  className={buttonVariants({ variant: "primary", size: "sm" })}
+                >
+                  Book now
+                </Link>
+              </div>
 
             {/* Mobile hamburger */}
             <button
               type="button"
               className="lg:hidden p-2 rounded-xl text-neutral-300 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-500"
+              ref={menuRef}
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
@@ -91,11 +108,21 @@ export function Navbar() {
             >
               <MenuIcon className="h-5 w-5" />
             </button>
+            </div>
           </div>
         </div>
       </motion.header>
 
-      <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} />
+      <MobileMenu
+        open={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+        onLogin={() => openAccount(menuRef.current)}
+      />
+      <AccountAccessModal
+        open={accountOpen}
+        onClose={closeAccount}
+        returnFocusRef={returnFocusRef}
+      />
     </>
   );
 }

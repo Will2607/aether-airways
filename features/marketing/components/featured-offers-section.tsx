@@ -10,9 +10,11 @@ export function FeaturedOffersSection() {
 
   return (
     <Section
+      id="offers"
       background="card"
       padding="md"
       aria-labelledby="offers-heading"
+      className="scroll-mt-20 lg:scroll-mt-24"
     >
       <Container size="xl">
         {/* Header */}

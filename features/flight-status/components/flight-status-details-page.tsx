@@ -89,7 +89,7 @@ export function FlightStatusDetailsPage({ flightNumberSlug }: FlightStatusDetail
   return (
     <div className="min-h-screen bg-surface print:bg-white">
       {/* Sticky header */}
-      <header className="sticky top-0 z-30 border-b border-neutral-800 bg-neutral-950/90 backdrop-blur-sm print:static print:bg-white print:border-neutral-200">
+      <header className="sticky top-16 z-20 border-b border-neutral-800 bg-neutral-950/90 backdrop-blur-sm print:static print:bg-white print:border-neutral-200 lg:top-20">
         <div className="mx-auto flex max-w-4xl items-center gap-4 px-4 py-3 sm:px-6 lg:px-8">
           <Link
             href="/flight-status"

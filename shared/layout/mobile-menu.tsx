@@ -4,16 +4,18 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { XIcon } from "@/shared/icons";
-import { NAV_LINKS } from "@/constants/navigation";
+import { FLIGHT_SEARCH_HREF, NAV_LINKS } from "@/constants/navigation";
 import { buttonVariants } from "@/shared/ui/button";
 import { Logo } from "./logo";
+import { LanguageMenu } from "./language-menu";
 
 interface MobileMenuProps {
   open: boolean;
   onClose: () => void;
+  onLogin: () => void;
 }
 
-export function MobileMenu({ open, onClose }: MobileMenuProps) {
+export function MobileMenu({ open, onClose, onLogin }: MobileMenuProps) {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -100,15 +102,17 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
               transition={{ delay: 0.3, duration: 0.25 }}
               className="p-5 border-t border-neutral-800 space-y-3"
             >
-              <Link
-                href="/auth/login"
-                onClick={onClose}
+              <LanguageMenu placement="top" align="start" />
+              <button
+                type="button"
+                onClick={onLogin}
+                aria-haspopup="dialog"
                 className={buttonVariants({ variant: "secondary", size: "md", className: "w-full justify-center" })}
               >
                 Login
-              </Link>
+              </button>
               <Link
-                href="/flights"
+                href={FLIGHT_SEARCH_HREF}
                 onClick={onClose}
                 className={buttonVariants({ variant: "primary", size: "md", className: "w-full justify-center" })}
               >
