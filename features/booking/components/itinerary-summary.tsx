@@ -36,7 +36,7 @@ function BaggageRow({ icon, label, detail }: { icon: string; label: string; deta
 
 function PolicyBadge({ ok, label }: { ok: boolean; label: string }) {
   return (
-    <span className={cn("flex items-center gap-1.5 text-sm", ok ? "text-green-400" : "text-neutral-600")}>
+    <span className={cn("flex items-center gap-1.5 text-sm", ok ? "text-green-400" : "text-ink-muted")}>
       {ok
         ? <CheckIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         : <AlertCircleIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
@@ -49,9 +49,14 @@ function PolicyBadge({ ok, label }: { ok: boolean; label: string }) {
 
 interface ItinerarySummaryProps {
   selection: BookingSelection;
+  /** Flight-results link. Shown while reviewing a search, hidden after the booking is confirmed. */
+  showBackToResults?: boolean;
 }
 
-export function ItinerarySummary({ selection }: ItinerarySummaryProps) {
+export function ItinerarySummary({
+  selection,
+  showBackToResults = false,
+}: ItinerarySummaryProps) {
   const { flight, fare, searchContext } = selection;
   const firstLeg = flight.legs[0]!;
   const lastLeg  = flight.legs[flight.legs.length - 1]!;
@@ -70,7 +75,7 @@ export function ItinerarySummary({ selection }: ItinerarySummaryProps) {
       {/* ── Route overview ─────────────────────────────────────────── */}
       <div className="bg-card border border-neutral-800 rounded-2xl p-5">
         <div className="flex items-center gap-2 mb-3">
-          <PlaneIcon className="h-4 w-4 text-aether-400 shrink-0" aria-hidden="true" />
+          <PlaneIcon className="h-4 w-4 text-aether-300 shrink-0" aria-hidden="true" />
           <Typography variant="caption" color="secondary">Outbound Flight</Typography>
         </div>
 
@@ -84,7 +89,7 @@ export function ItinerarySummary({ selection }: ItinerarySummaryProps) {
 
           <div className="flex-1 flex items-center gap-2 mb-2">
             <div className="flex-1 h-px bg-neutral-700" />
-            <PlaneIcon className="h-4 w-4 text-aether-400" aria-hidden="true" />
+            <PlaneIcon className="h-4 w-4 text-aether-300" aria-hidden="true" />
             <div className="flex-1 h-px bg-neutral-700" />
           </div>
 
@@ -141,7 +146,7 @@ export function ItinerarySummary({ selection }: ItinerarySummaryProps) {
                 </Typography>
                 <div className="flex items-center w-full justify-center">
                   <div className="h-px flex-1 bg-neutral-700" />
-                  <PlaneIcon className="h-3 w-3 text-neutral-500 mx-0.5" aria-hidden="true" />
+                  <PlaneIcon className="h-3 w-3 text-ink-muted mx-0.5" aria-hidden="true" />
                   <div className="h-px flex-1 bg-neutral-700" />
                 </div>
                 <Typography variant="caption" color="muted" className="text-center text-[10px]">
@@ -171,17 +176,20 @@ export function ItinerarySummary({ selection }: ItinerarySummaryProps) {
       {/* ── Fare brand ─────────────────────────────────────────────── */}
       <div className="bg-card border border-neutral-800 rounded-2xl p-5 space-y-4">
         <div className="flex items-start justify-between gap-3">
-          <div>
-            <Typography variant="label-lg" className="text-white font-semibold">{brand.name}</Typography>
-            <Typography variant="caption" color="muted">{CABIN_LABELS[brand.cabinClass] ?? brand.cabinClass}</Typography>
-          </div>
+          <Typography variant="label-lg" as="p" className="text-white font-semibold">
+            {brand.name}
+            <span className="mx-1.5 font-normal text-ink-muted" aria-hidden="true">·</span>
+            <span className="font-normal text-ink-muted">
+              {CABIN_LABELS[brand.cabinClass] ?? brand.cabinClass}
+            </span>
+          </Typography>
           <Badge variant="primary" size="sm">{CABIN_LABELS[brand.cabinClass] ?? brand.cabinClass}</Badge>
         </div>
 
         <ul className="space-y-1.5" aria-label="Fare inclusions">
           {brand.highlights.map((h) => (
             <li key={h} className="flex items-start gap-2">
-              <CheckIcon className="h-3.5 w-3.5 text-aether-400 mt-0.5 shrink-0" aria-hidden="true" />
+              <CheckIcon className="h-3.5 w-3.5 text-aether-300 mt-0.5 shrink-0" aria-hidden="true" />
               <Typography variant="body-sm" color="secondary">{h}</Typography>
             </li>
           ))}
@@ -208,14 +216,15 @@ export function ItinerarySummary({ selection }: ItinerarySummaryProps) {
         </div>
       </div>
 
-      {/* Back link */}
-      <Link
-        href="/flights/search"
-        className="inline-flex items-center gap-1.5 text-sm text-neutral-400 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-500 rounded"
-      >
-        <ChevronLeftIcon className="h-4 w-4" aria-hidden="true" />
-        Back to results
-      </Link>
+      {showBackToResults && (
+        <Link
+          href="/flights/search"
+          className="inline-flex items-center gap-1.5 text-sm text-neutral-400 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-300 rounded"
+        >
+          <ChevronLeftIcon className="h-4 w-4" aria-hidden="true" />
+          Back to results
+        </Link>
+      )}
     </article>
   );
 }

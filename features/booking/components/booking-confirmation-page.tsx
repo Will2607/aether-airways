@@ -43,7 +43,7 @@ function PaymentMethodSummary({ confirmation }: { confirmation: ReturnType<typeo
   return (
     <section aria-labelledby="conf-payment-heading" className="space-y-3">
       <div className="flex items-center gap-2">
-        <CreditCardIcon className="h-4 w-4 text-aether-400" aria-hidden="true" />
+        <CreditCardIcon className="h-4 w-4 text-aether-300" aria-hidden="true" />
         <Typography
           as="h2"
           id="conf-payment-heading"
@@ -59,9 +59,9 @@ function PaymentMethodSummary({ confirmation }: { confirmation: ReturnType<typeo
           <p className="text-sm font-medium text-neutral-200">
             {brandLabel(payment.brand)} · {maskCardNumber(payment.last4)}
           </p>
-          <p className="text-xs text-neutral-500">{payment.holder}</p>
+          <p className="text-xs text-ink-muted">{payment.holder}</p>
         </div>
-        <p className="ml-auto text-xs text-neutral-600">
+        <p className="ml-auto text-xs text-ink-muted">
           Ref: {payment.transactionId}
         </p>
       </div>

@@ -23,8 +23,8 @@ export function TripCard({ booking }: TripCardProps) {
 
   return (
     <article
-      className="rounded-2xl border border-neutral-800 bg-card p-5 transition-colors
-                 hover:border-neutral-700 focus-within:ring-2 focus-within:ring-aether-500"
+      className="rounded-2xl border border-line bg-card p-5 transition-colors
+                 hover:border-neutral-400 focus-within:ring-2 focus-within:ring-aether-300"
     >
       {/* Header row: route + status */}
       <div className="mb-4 flex items-start justify-between gap-2">
@@ -32,7 +32,7 @@ export function TripCard({ booking }: TripCardProps) {
           <span className="text-xl font-bold tabular-nums text-white">
             {firstLeg.origin.code}
           </span>
-          <PlaneIcon className="h-4 w-4 shrink-0 text-neutral-500" aria-hidden="true" />
+          <PlaneIcon className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
           <span className="text-xl font-bold tabular-nums text-white">
             {lastLeg.destination.code}
           </span>
@@ -43,23 +43,23 @@ export function TripCard({ booking }: TripCardProps) {
       {/* Details */}
       <dl className="space-y-1.5 text-sm">
         <div className="flex justify-between">
-          <dt className="text-neutral-500">Date</dt>
+          <dt className="text-ink-muted">Date</dt>
           <dd className="text-neutral-300">{depDate}</dd>
         </div>
         <div className="flex justify-between">
-          <dt className="text-neutral-500">Route</dt>
+          <dt className="text-ink-muted">Route</dt>
           <dd className="text-neutral-300">{stopsLabel}</dd>
         </div>
         <div className="flex justify-between">
-          <dt className="text-neutral-500">Cabin</dt>
+          <dt className="text-ink-muted">Cabin</dt>
           <dd className="capitalize text-neutral-300">{cabinLabel}</dd>
         </div>
         <div className="flex justify-between">
-          <dt className="text-neutral-500">Fare</dt>
+          <dt className="text-ink-muted">Fare</dt>
           <dd className="text-neutral-300">{fareLabel}</dd>
         </div>
         <div className="flex items-center justify-between">
-          <dt className="flex items-center gap-1 text-neutral-500">
+          <dt className="flex items-center gap-1 text-ink-muted">
             <UsersIcon className="h-3.5 w-3.5" aria-hidden="true" />
             Passengers
           </dt>
@@ -75,13 +75,13 @@ export function TripCard({ booking }: TripCardProps) {
 
       {/* Footer: ref + CTA */}
       <div className="mt-4 flex items-center justify-between">
-        <span className="font-mono text-xs text-neutral-500">{booking.bookingRef}</span>
+        <span className="font-mono text-xs text-ink-muted">{booking.bookingRef}</span>
         <Link
           href={`/my-trips/${booking.bookingRef}`}
           className="flex items-center gap-1 rounded-lg border border-aether-700/50 bg-aether-900/20
                      px-3 py-1.5 text-xs font-medium text-aether-300 transition-colors
                      hover:border-aether-600 hover:text-aether-200 focus-visible:outline-none
-                     focus-visible:ring-2 focus-visible:ring-aether-500"
+                     focus-visible:ring-2 focus-visible:ring-aether-300"
         >
           View trip
           <ArrowRightIcon className="h-3.5 w-3.5" aria-hidden="true" />

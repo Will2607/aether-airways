@@ -21,7 +21,7 @@ export {
 
 // Utils
 export { evaluateEligibility, getDepartureDateTime } from "./utils/eligibility.utils";
-export { generateBoardingPass, processCheckIn } from "./utils/boarding-pass.utils";
+export { generateBoardingPass, processCheckIn, reconcileBoardingPasses } from "./utils/boarding-pass.utils";
 
 // Services
 export { checkInService } from "./services/check-in.service";

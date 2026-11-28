@@ -121,7 +121,7 @@ export function PriceSummary({ summary, fare, onContinue }: PriceSummaryProps) {
 
       {/* ── Trust badge ────────────────────────────────────────────── */}
       <div className="flex items-center gap-2 justify-center py-1">
-        <ShieldIcon className="h-4 w-4 text-neutral-600" aria-hidden="true" />
+        <ShieldIcon className="h-4 w-4 text-ink-muted" aria-hidden="true" />
         <Typography variant="caption" color="muted">Secure checkout · No hidden fees</Typography>
       </div>
     </aside>

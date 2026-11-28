@@ -43,7 +43,7 @@ export function ContactDetailsEditor({ draft, onChange }: ContactDetailsEditorPr
         <h2 id="contact-editor-heading" className="text-lg font-semibold text-white">
           Contact details
         </h2>
-        <p className="mt-1 text-sm text-neutral-500">
+        <p className="mt-1 text-sm text-ink-muted">
           These details are used for booking communications only. Names, documents, and dates of birth cannot be changed here.
         </p>
       </div>

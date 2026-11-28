@@ -17,7 +17,7 @@ export function TermsSection() {
           {...register("acceptTerms")}
           id="accept-terms"
           type="checkbox"
-          className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-neutral-600"
+          className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-line"
           aria-describedby={errors.acceptTerms ? "accept-terms-error" : undefined}
         />
         <label
@@ -27,14 +27,14 @@ export function TermsSection() {
           I have read and agree to the{" "}
           <button
             type="button"
-            className="text-aether-400 underline underline-offset-2 hover:text-aether-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-aether-500"
+            className="text-aether-300 underline underline-offset-2 hover:text-aether-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-aether-300"
           >
             Terms & Conditions
           </button>{" "}
           and{" "}
           <button
             type="button"
-            className="text-aether-400 underline underline-offset-2 hover:text-aether-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-aether-500"
+            className="text-aether-300 underline underline-offset-2 hover:text-aether-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-aether-300"
           >
             Privacy Policy
           </button>

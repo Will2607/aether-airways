@@ -10,7 +10,7 @@ export function TripsEmptyState() {
         className="flex h-14 w-14 items-center justify-center rounded-full bg-neutral-900"
         aria-hidden="true"
       >
-        <PlaneTakeoffIcon className="h-7 w-7 text-neutral-600" />
+        <PlaneTakeoffIcon className="h-7 w-7 text-ink-muted" />
       </div>
 
       <div className="space-y-1.5">

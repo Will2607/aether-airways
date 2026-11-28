@@ -1,3 +1,4 @@
+import { formatDate } from "@/shared/utils/format-date";
 import type {
   CabinClass,
   DeparturePeriod,
@@ -24,9 +25,7 @@ export function formatTime(isoDateTime: string): string {
  * Example: "2026-08-15" → "Aug 15"
  */
 export function formatShortDate(isoDate: string): string {
-  const [year, month, day] = isoDate.slice(0, 10).split("-").map(Number);
-  const d = new Date(year, month - 1, day);
-  return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  return formatDate(isoDate.slice(0, 10), "short");
 }
 
 /**

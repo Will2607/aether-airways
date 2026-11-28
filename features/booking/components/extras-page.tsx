@@ -46,7 +46,7 @@ function MissingStepState({ target, label }: { target: string; label: string }) 
   return (
     <section className="flex flex-col items-center justify-center min-h-[50vh] text-center px-4 py-16">
       <div className="mb-6 h-20 w-20 rounded-2xl bg-aether-900/40 border border-aether-800/40 flex items-center justify-center">
-        <UsersIcon className="h-9 w-9 text-aether-400" aria-hidden="true" />
+        <UsersIcon className="h-9 w-9 text-aether-300" aria-hidden="true" />
       </div>
       <Typography variant="heading-xl" as="h1" className="mb-3">Step not complete</Typography>
       <Typography variant="body" color="secondary" className="max-w-md mb-8">

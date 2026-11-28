@@ -92,11 +92,9 @@ export function PaymentForm({
               : `Pay ${formatCurrency(totalAmount, currency)}`}
           </Button>
 
-          <div className="flex items-center justify-center gap-1.5 text-xs text-neutral-600">
+          <div className="flex items-center justify-center gap-1.5 text-xs text-ink-muted">
             <ShieldCheckIcon className="h-3.5 w-3.5" aria-hidden="true" />
-            {/* Security note: in production, card data is tokenized by a PCI-compliant
-                gateway (e.g., Stripe.js) client-side — it never reaches application servers. */}
-            <span>Secured connection · PCI DSS compliant in production</span>
+            <span>Simulated payment. Card numbers and security codes are not stored.</span>
           </div>
         </div>
       </form>

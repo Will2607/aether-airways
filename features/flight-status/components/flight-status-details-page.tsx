@@ -35,29 +35,29 @@ function AirportCard({
 }) {
   return (
     <div className="flex-1 rounded-2xl border border-neutral-800 bg-card p-5 space-y-3">
-      <p className="text-xs font-semibold uppercase tracking-wider text-neutral-500">{label}</p>
+      <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">{label}</p>
       <div>
         <p className="text-3xl font-black text-white">{code}</p>
         <p className="mt-1 text-sm font-medium text-neutral-300">{name}</p>
-        <div className="mt-1 flex items-center gap-1 text-xs text-neutral-500">
+        <div className="mt-1 flex items-center gap-1 text-xs text-ink-muted">
           <MapPinIcon className="h-3 w-3" aria-hidden="true" />
           {city}, {country}
         </div>
       </div>
       <div className="border-t border-neutral-800 pt-3 space-y-1">
         <div className="flex justify-between text-xs">
-          <span className="text-neutral-500">Terminal</span>
+          <span className="text-ink-muted">Terminal</span>
           <span className="font-semibold text-white">{terminal}</span>
         </div>
         {gate && (
           <div className="flex justify-between text-xs">
-            <span className="text-neutral-500">Gate</span>
+            <span className="text-ink-muted">Gate</span>
             <span className="font-semibold text-white">{gate}</span>
           </div>
         )}
         {extra && (
           <div className="flex justify-between text-xs">
-            <span className="text-neutral-500">Baggage claim</span>
+            <span className="text-ink-muted">Baggage claim</span>
             <span className="font-semibold text-white">{extra}</span>
           </div>
         )}
@@ -93,18 +93,18 @@ export function FlightStatusDetailsPage({ flightNumberSlug }: FlightStatusDetail
         <div className="mx-auto flex max-w-4xl items-center gap-4 px-4 py-3 sm:px-6 lg:px-8">
           <Link
             href="/flight-status"
-            className="flex items-center gap-1.5 text-sm text-neutral-500 hover:text-white transition-colors print:hidden"
+            className="flex items-center gap-1.5 text-sm text-ink-muted hover:text-white transition-colors print:hidden"
           >
             <ArrowLeftIcon className="h-4 w-4" aria-hidden="true" />
             Flight Status
           </Link>
           <div className="flex flex-1 items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <PlaneIcon className="h-4 w-4 text-aether-400 print:text-neutral-600" aria-hidden="true" />
+              <PlaneIcon className="h-4 w-4 text-aether-300 print:text-neutral-600" aria-hidden="true" />
               <span className="font-mono text-base font-bold text-white print:text-neutral-900">
                 {flight.flightNumber}
               </span>
-              <span className="hidden text-neutral-500 sm:inline" aria-hidden="true">·</span>
+              <span className="hidden text-ink-muted sm:inline" aria-hidden="true">·</span>
               <span className="hidden text-sm text-neutral-400 sm:inline">
                 {flight.origin.code} → {flight.destination.code}
               </span>
@@ -116,7 +116,7 @@ export function FlightStatusDetailsPage({ flightNumberSlug }: FlightStatusDetail
 
       <main className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
         {/* Demo notice */}
-        <p className="text-xs text-neutral-700 print:hidden">
+        <p className="text-xs text-ink-muted print:hidden">
           ⚠ Demo: statuses are simulated. Not real airline data.
         </p>
 
@@ -126,7 +126,7 @@ export function FlightStatusDetailsPage({ flightNumberSlug }: FlightStatusDetail
             <Typography as="h1" variant="heading-xl" className="text-white print:text-neutral-900">
               {flight.origin.city} → {flight.destination.city}
             </Typography>
-            <div className="flex items-center gap-2 text-sm text-neutral-500">
+            <div className="flex items-center gap-2 text-sm text-ink-muted">
               <ClockIcon className="h-3.5 w-3.5" aria-hidden="true" />
               Last updated: {formatDateTime(flight.updatedAt)}
             </div>
@@ -153,7 +153,7 @@ export function FlightStatusDetailsPage({ flightNumberSlug }: FlightStatusDetail
             gate={flight.departureGate}
           />
           <div className="flex items-center justify-center" aria-hidden="true">
-            <PlaneIcon className="h-6 w-6 text-neutral-700 sm:rotate-0 rotate-90" />
+            <PlaneIcon className="h-6 w-6 text-ink-muted sm:rotate-0 rotate-90" />
           </div>
           <AirportCard
             label="Arrival"
@@ -169,7 +169,7 @@ export function FlightStatusDetailsPage({ flightNumberSlug }: FlightStatusDetail
 
         {/* Aircraft info */}
         <div className="rounded-xl border border-neutral-800 bg-card px-5 py-3 flex items-center justify-between text-sm">
-          <span className="text-neutral-500">Aircraft</span>
+          <span className="text-ink-muted">Aircraft</span>
           <span className="font-medium text-white">{flight.aircraft}</span>
         </div>
 
@@ -186,7 +186,7 @@ export function FlightStatusDetailsPage({ flightNumberSlug }: FlightStatusDetail
           <button
             type="button"
             onClick={() => window.print()}
-            className="flex items-center gap-1.5 rounded-xl border border-neutral-700 px-4 py-2 text-sm font-medium text-neutral-400 hover:border-neutral-600 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-500"
+            className="flex items-center gap-1.5 rounded-xl border border-line px-4 py-2 text-sm font-medium text-neutral-400 hover:border-neutral-400 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-300"
           >
             <PrinterIcon className="h-4 w-4" aria-hidden="true" />
             Print

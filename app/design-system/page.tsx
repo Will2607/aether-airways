@@ -94,7 +94,7 @@ export default function DesignSystemPage() {
                 />
                 <div>
                   <p className="text-xs font-medium text-white truncate">{label}</p>
-                  <p className="text-[10px] font-mono text-neutral-500">{hex}</p>
+                  <p className="text-[10px] font-mono text-ink-muted">{hex}</p>
                 </div>
               </div>
             ))}
@@ -124,7 +124,7 @@ export default function DesignSystemPage() {
               ] as const
             ).map(([variant, text]) => (
               <div key={variant} className="flex items-baseline gap-6 border-b border-neutral-800/40 pb-4 last:border-none last:pb-0">
-                <span className="text-[10px] font-mono text-neutral-600 w-28 shrink-0">{variant}</span>
+                <span className="text-[10px] font-mono text-ink-muted w-28 shrink-0">{variant}</span>
                 <Typography variant={variant}>{text}</Typography>
               </div>
             ))}
@@ -243,7 +243,7 @@ export default function DesignSystemPage() {
               </Card>
             ))}
           </div>
-          <p className="mt-3 text-xs text-neutral-600">
+          <p className="mt-3 text-xs text-ink-muted">
             Variants: <code className="font-mono">default · elevated · bordered · interactive</code>
           </p>
         </DSSection>

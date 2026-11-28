@@ -14,7 +14,7 @@ export function FlightStatusNotFound({ flightNumber }: FlightStatusNotFoundProps
         className="flex h-14 w-14 items-center justify-center rounded-full border border-neutral-800 bg-neutral-900"
         aria-hidden="true"
       >
-        <AlertCircleIcon className="h-7 w-7 text-neutral-500" />
+        <AlertCircleIcon className="h-7 w-7 text-ink-muted" />
       </div>
       <div className="space-y-2">
         <Typography variant="heading-sm" className="text-white">Flight not found</Typography>
@@ -29,7 +29,7 @@ export function FlightStatusNotFound({ flightNumber }: FlightStatusNotFoundProps
             This flight number does not match any flight in today&apos;s schedule.
           </Typography>
         )}
-        <p className="text-xs text-neutral-700">
+        <p className="text-xs text-ink-muted">
           Demo: only AE 201, AE 211, AE 305, AE 412, AE 501, AE 607, and AE 999 are available.
         </p>
       </div>

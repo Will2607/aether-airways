@@ -25,9 +25,9 @@ export function BookingProgress({ currentStep }: BookingProgressProps) {
                 <div
                   className={cn(
                     "flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-colors duration-200",
-                    isActive ? "bg-aether-600/20 text-aether-300 ring-1 ring-aether-500/50" :
-                    isDone   ? "text-aether-400" :
-                               "text-neutral-600"
+                    isActive ? "bg-aether-600/20 text-aether-300 ring-1 ring-aether-300" :
+                    isDone   ? "text-aether-300" :
+                               "text-ink-muted"
                   )}
                   aria-current={isActive ? "step" : undefined}
                 >
@@ -36,7 +36,7 @@ export function BookingProgress({ currentStep }: BookingProgressProps) {
                       "h-5 w-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0",
                       isActive ? "bg-aether-500 text-white" :
                       isDone   ? "bg-aether-600 text-white" :
-                                 "bg-neutral-800 text-neutral-500"
+                                 "bg-neutral-800 text-ink-muted"
                     )}
                     aria-hidden="true"
                   >

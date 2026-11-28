@@ -106,21 +106,21 @@ export function AirportCombobox({
         className={cn(
           "flex items-start gap-2.5 px-4 py-3 rounded-xl bg-elevated border transition-all duration-200 cursor-text",
           open
-            ? "border-aether-500 ring-2 ring-aether-500/20"
+            ? "border-aether-300 ring-2 ring-aether-300/35"
             : hasError
-            ? "border-red-500/70 hover:border-red-400"
-            : "border-neutral-700 hover:border-neutral-500"
+            ? "border-red-400 hover:border-red-300"
+            : "border-line hover:border-neutral-400"
         )}
         onClick={() => inputRef.current?.focus()}
       >
         <PlaneIcon
-          className="h-4 w-4 text-neutral-500 shrink-0 mt-0.5"
+          className="h-4 w-4 text-ink-muted shrink-0 mt-0.5"
           aria-hidden="true"
         />
         <div className="flex-1 min-w-0">
           <label
             htmlFor={id}
-            className="block text-[11px] font-semibold text-neutral-500 uppercase tracking-wider mb-0.5"
+            className="block text-[11px] font-semibold text-ink-muted uppercase tracking-wider mb-0.5"
           >
             {label}
           </label>
@@ -147,7 +147,7 @@ export function AirportCombobox({
             }}
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
-            className="w-full bg-transparent text-sm font-medium text-white placeholder:text-neutral-600 outline-none"
+            className="w-full bg-transparent text-sm font-medium text-white placeholder:text-ink-muted outline-none"
             autoComplete="off"
           />
         </div>
@@ -158,7 +158,7 @@ export function AirportCombobox({
           id={listId}
           role="listbox"
           aria-label={`${label} airport options`}
-          className="absolute top-full left-0 right-0 mt-1.5 bg-elevated border border-neutral-700 rounded-xl shadow-2xl z-50 overflow-hidden divide-y divide-neutral-800/60"
+          className="absolute top-full left-0 right-0 mt-1.5 bg-elevated border border-line rounded-xl shadow-2xl z-50 overflow-hidden divide-y divide-neutral-800/60"
         >
           {filtered.map((airport, i) => (
             <li
@@ -181,13 +181,13 @@ export function AirportCombobox({
               <div className="min-w-0">
                 <p className="text-sm font-medium truncate">
                   {airport.city}
-                  <span className="text-neutral-500 font-normal">
+                  <span className="text-ink-muted font-normal">
                     , {airport.country}
                   </span>
                 </p>
-                <p className="text-xs text-neutral-500 truncate">{airport.name}</p>
+                <p className="text-xs text-ink-muted truncate">{airport.name}</p>
               </div>
-              <span className="font-mono text-sm font-bold text-aether-400 shrink-0">
+              <span className="font-mono text-sm font-bold text-aether-300 shrink-0">
                 {airport.code}
               </span>
             </li>

@@ -48,7 +48,7 @@ export function ExtrasPriceSummary({ priceSummary, seatFees, breakdown }: Extras
       aria-label="Price summary"
     >
       <div className="flex items-center gap-2">
-        <PlaneIcon className="h-4 w-4 text-aether-400" aria-hidden="true" />
+        <PlaneIcon className="h-4 w-4 text-aether-300" aria-hidden="true" />
         <Typography variant="label-lg" className="font-semibold text-white">
           Price summary
         </Typography>

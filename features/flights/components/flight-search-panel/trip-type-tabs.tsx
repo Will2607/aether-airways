@@ -32,7 +32,7 @@ export function TripTypeTabs({ value, onChange }: TripTypeTabsProps) {
             onClick={() => onChange(tab.value)}
             className={cn(
               "relative px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-500",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-300",
               isSelected ? "text-white" : "text-neutral-400 hover:text-neutral-200"
             )}
           >

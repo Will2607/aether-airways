@@ -16,9 +16,9 @@ const selectVariants = cva(
   {
     variants: {
       state: {
-        default: "border-neutral-700 hover:border-neutral-500 focus:border-aether-500 focus:ring-aether-500/30",
-        error:   "border-red-500/70 focus:border-red-500 focus:ring-red-500/30",
-        success: "border-green-500/70 focus:border-green-500 focus:ring-green-500/30",
+        default: "border-line hover:border-neutral-400 focus:border-aether-300 focus:ring-aether-300/30",
+        error:   "border-red-400 focus:border-red-400 focus:ring-red-400/40",
+        success: "border-green-400 focus:border-green-400 focus:ring-green-400/40",
       },
       size: {
         sm: "h-8  pl-3 text-xs",
@@ -113,7 +113,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           </select>
 
           <ChevronDownIcon
-            className="absolute right-3 h-4 w-4 text-neutral-500 pointer-events-none"
+            className="absolute right-3 h-4 w-4 text-ink-muted pointer-events-none"
             aria-hidden="true"
           />
         </div>
@@ -124,7 +124,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           </p>
         )}
         {hint && !error && (
-          <p id={hintId} className="text-xs text-neutral-500">
+          <p id={hintId} className="text-xs text-ink-muted">
             {hint}
           </p>
         )}

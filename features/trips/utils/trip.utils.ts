@@ -1,4 +1,5 @@
 import type { StoredBooking, BookingLookupInput, TripDisplayStatus } from "@/features/trips/types";
+import { formatDate } from "@/shared/utils/format-date";
 
 /* ── Status derivation ───────────────────────────────────────────────────── */
 
@@ -13,12 +14,11 @@ import type { StoredBooking, BookingLookupInput, TripDisplayStatus } from "@/fea
 export function deriveTripDisplayStatus(booking: StoredBooking): TripDisplayStatus {
   if (booking.status === "cancelled") return "cancelled";
 
-  const departureDate = new Date(booking.selection.searchContext.departureDate);
-  const today         = new Date();
-  // Compare by date only (ignore time)
-  today.setHours(0, 0, 0, 0);
+  const departureDay = calendarDayUtc(booking.selection.searchContext.departureDate);
+  const now = new Date();
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
 
-  return departureDate >= today ? "upcoming" : "completed";
+  return departureDay >= today ? "upcoming" : "completed";
 }
 
 /* ── Booking lookup ─────────────────────────────────────────────────────── */
@@ -64,14 +64,15 @@ export function groupTripsByStatus(bookings: StoredBooking[]): GroupedTrips {
 
 /* ── Formatters ─────────────────────────────────────────────────────────── */
 
-/** Format a date string as "Aug 15, 2026" */
+/** UTC midnight of a YYYY-MM-DD calendar day, ignoring the host offset. */
+function calendarDayUtc(isoDate: string): number {
+  const [year, month, day] = isoDate.slice(0, 10).split("-").map(Number);
+  return Date.UTC(year, month - 1, day);
+}
+
+/** Format a date-only departure as "Aug 15, 2026". */
 export function formatTripDate(isoDate: string): string {
-  const date = new Date(isoDate);
-  return date.toLocaleDateString("en-US", {
-    year:  "numeric",
-    month: "short",
-    day:   "numeric",
-  });
+  return formatDate(isoDate.slice(0, 10), "medium");
 }
 
 /** Format a datetime string as "Wed, Aug 15, 2026 · 06:30" */

@@ -32,9 +32,9 @@ const BILLING_COUNTRIES = [
 ] as const;
 
 const selectClass =
-  "w-full h-11 rounded-xl border border-neutral-700 bg-neutral-900/80 px-3 text-sm text-white " +
-  "placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-aether-500 " +
-  "focus:border-aether-500 transition-colors disabled:cursor-not-allowed disabled:opacity-50";
+  "w-full h-11 rounded-xl border border-line bg-neutral-900/80 px-3 text-sm text-white " +
+  "placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-aether-300 " +
+  "focus:border-aether-300 transition-colors disabled:cursor-not-allowed disabled:opacity-50";
 
 export function BillingAddressSection() {
   const {

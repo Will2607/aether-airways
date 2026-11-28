@@ -25,7 +25,7 @@ export function TripDetailsHeader({ trip }: TripDetailsHeaderProps) {
         {/* Back link */}
         <Link
           href="/my-trips"
-          className="mb-4 inline-flex items-center gap-1.5 text-sm text-neutral-500 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-500"
+          className="mb-4 inline-flex items-center gap-1.5 text-sm text-ink-muted transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-300"
         >
           <ArrowLeftIcon className="h-4 w-4" aria-hidden="true" />
           My Trips
@@ -37,7 +37,7 @@ export function TripDetailsHeader({ trip }: TripDetailsHeaderProps) {
             <Typography as="h1" variant="heading-xl" className="tabular-nums text-white">
               {first.origin.code}
             </Typography>
-            <PlaneIcon className="h-5 w-5 text-neutral-500" aria-hidden="true" />
+            <PlaneIcon className="h-5 w-5 text-ink-muted" aria-hidden="true" />
             <Typography as="span" variant="heading-xl" className="tabular-nums text-white">
               {last.destination.code}
             </Typography>
@@ -46,7 +46,7 @@ export function TripDetailsHeader({ trip }: TripDetailsHeaderProps) {
         </div>
 
         {/* Meta */}
-        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-neutral-500">
+        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-muted">
           <span>{depDate}</span>
           <span>·</span>
           <span className="font-mono font-medium text-neutral-400">{trip.bookingRef}</span>

@@ -178,7 +178,7 @@ export function FlightSearchPanel() {
             <button
               type="button"
               onClick={handleSwap}
-              className="shrink-0 mt-5 h-10 w-10 rounded-xl border border-neutral-700 flex items-center justify-center text-neutral-500 hover:text-white hover:border-neutral-400 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-500"
+              className="shrink-0 mt-5 h-10 w-10 rounded-xl border border-line flex items-center justify-center text-ink-muted hover:text-white hover:border-neutral-400 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-300"
               aria-label="Swap origin and destination"
             >
               <motion.span

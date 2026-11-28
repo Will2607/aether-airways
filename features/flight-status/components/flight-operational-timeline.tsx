@@ -24,14 +24,14 @@ function StepIcon({ completed, current, cancelled }: { completed: boolean; curre
     return (
       <div className="relative flex h-8 w-8 items-center justify-center">
         <span className="absolute h-full w-full animate-ping rounded-full bg-aether-500/30" aria-hidden="true" />
-        <div className="relative flex h-8 w-8 items-center justify-center rounded-full border-2 border-aether-500 bg-aether-900/40">
-          <ClockIcon className="h-4 w-4 text-aether-400" aria-hidden="true" />
+        <div className="relative flex h-8 w-8 items-center justify-center rounded-full border-2 border-aether-300 bg-aether-900/40">
+          <ClockIcon className="h-4 w-4 text-aether-300" aria-hidden="true" />
         </div>
       </div>
     );
   }
   return (
-    <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-neutral-700 bg-neutral-900" />
+    <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-line bg-neutral-900" />
   );
 }
 
@@ -47,7 +47,7 @@ export function FlightOperationalTimeline({ flight }: FlightOperationalTimelineP
 
   return (
     <section aria-labelledby="timeline-heading" className="space-y-3">
-      <h3 id="timeline-heading" className="text-sm font-semibold uppercase tracking-widest text-neutral-500">
+      <h3 id="timeline-heading" className="text-sm font-semibold uppercase tracking-widest text-ink-muted">
         Flight timeline
       </h3>
 
@@ -89,24 +89,24 @@ export function FlightOperationalTimeline({ flight }: FlightOperationalTimelineP
                     "text-sm font-semibold",
                     step.isCompleted ? "text-white" :
                     step.isCurrent   ? "text-aether-300" :
-                    isCancelled      ? "text-neutral-700 line-through" :
-                    "text-neutral-500"
+                    isCancelled      ? "text-ink-muted line-through" :
+                    "text-ink-muted"
                   )}
                 >
                   {step.label}
                   {step.isCurrent && !isCancelled && (
-                    <span className="ml-2 rounded-full bg-aether-900/40 px-2 py-0.5 text-xs font-normal text-aether-400">
+                    <span className="ml-2 rounded-full bg-aether-900/40 px-2 py-0.5 text-xs font-normal text-aether-300">
                       Current
                     </span>
                   )}
                 </p>
                 {step.occurredAt && (
-                  <p className="mt-0.5 text-xs text-neutral-500">
+                  <p className="mt-0.5 text-xs text-ink-muted">
                     {formatDateTime(step.occurredAt)}
                   </p>
                 )}
                 {!step.occurredAt && !step.isPending && !isCancelled && (
-                  <p className="mt-0.5 text-xs text-neutral-600">Scheduled</p>
+                  <p className="mt-0.5 text-xs text-ink-muted">Scheduled</p>
                 )}
               </div>
             </li>
@@ -123,11 +123,11 @@ export function FlightOperationalTimeline({ flight }: FlightOperationalTimelineP
               <p className="text-sm font-semibold text-red-300">Cancelled</p>
               {flight.timeline.find(e => e.status === "cancelled") && (
                 <>
-                  <p className="mt-0.5 text-xs text-neutral-500">
+                  <p className="mt-0.5 text-xs text-ink-muted">
                     {formatDateTime(flight.timeline.find(e => e.status === "cancelled")!.occurredAt)}
                   </p>
                   {flight.timeline.find(e => e.status === "cancelled")?.note && (
-                    <p className="mt-0.5 text-xs text-neutral-600">
+                    <p className="mt-0.5 text-xs text-ink-muted">
                       {flight.timeline.find(e => e.status === "cancelled")!.note}
                     </p>
                   )}

@@ -25,8 +25,8 @@ const typographyVariants = cva("", {
     color: {
       primary:      "text-neutral-50",
       secondary:    "text-neutral-400",
-      muted:        "text-neutral-600",
-      "accent-blue":"text-aether-400",
+      muted:        "text-ink-muted",
+      "accent-blue":"text-aether-300",
       "accent-gold":"text-gold-500",
       success:      "text-green-400",
       error:        "text-red-400",

@@ -38,7 +38,7 @@ export function BookingSummarySidebar({ selection }: BookingSummarySidebarProps)
             <Typography variant="heading-md" className="tabular-nums">
               {firstLeg.origin.code}
             </Typography>
-            <PlaneIcon className="h-3.5 w-3.5 text-aether-400 shrink-0" aria-hidden="true" />
+            <PlaneIcon className="h-3.5 w-3.5 text-aether-300 shrink-0" aria-hidden="true" />
             <Typography variant="heading-md" className="tabular-nums">
               {lastLeg.destination.code}
             </Typography>

@@ -99,7 +99,7 @@ export function Navbar({ variant = "overlay" }: NavbarProps) {
             {/* Mobile hamburger */}
             <button
               type="button"
-              className="lg:hidden p-2 rounded-xl text-neutral-300 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-500"
+              className="lg:hidden p-2 rounded-xl text-neutral-300 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-300"
               ref={menuRef}
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
@@ -133,7 +133,7 @@ function NavLink({ href, children }: { href: string; children: React.ReactNode }
   return (
     <Link
       href={href}
-      className="group relative px-3.5 py-2 rounded-xl text-sm font-medium text-neutral-400 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-500 whitespace-nowrap"
+      className="group relative px-3.5 py-2 rounded-xl text-sm font-medium text-neutral-400 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-300 whitespace-nowrap"
     >
       {children}
       <span

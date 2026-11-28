@@ -20,7 +20,7 @@ export function FlightStatusResults({ results, searched }: FlightStatusResultsPr
           <Typography variant="body-sm" color="muted" className="mt-2">
             No flights match your search for today. Try a different flight number or route.
           </Typography>
-          <p className="mt-3 text-xs text-neutral-700">
+          <p className="mt-3 text-xs text-ink-muted">
             Demo note: only today&apos;s mock flights are available. Searching other dates returns no results.
           </p>
           <div className="mt-5">

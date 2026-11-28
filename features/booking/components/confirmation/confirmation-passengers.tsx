@@ -1,6 +1,7 @@
 import { UsersIcon } from "@/shared/icons";
 import { Typography } from "@/shared/ui/typography";
 import { Badge } from "@/shared/ui/badge";
+import { formatPassengerName } from "@/features/booking/utils/booking.utils";
 import type {
   BookingConfirmation,
   PassengerDetails,
@@ -26,18 +27,16 @@ interface PassengerRowProps {
 function PassengerRow({ passenger, index, seatLabel }: PassengerRowProps) {
   const typeLabel = PASSENGER_TYPE_LABELS[passenger.passengerType] ?? passenger.passengerType;
   const ordinal   = index + 1;
-  const fullName  = [passenger.title, passenger.firstName, passenger.lastName]
-    .filter(Boolean)
-    .join(" ");
+  const fullName  = formatPassengerName(passenger);
 
   return (
     <li className="flex flex-col gap-1 rounded-xl border border-neutral-800 bg-neutral-950/40 p-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <p className="text-xs font-medium uppercase tracking-wide text-neutral-500">
+        <p className="text-xs font-medium uppercase tracking-wide text-ink-muted">
           {typeLabel} {ordinal}
         </p>
         <p className="mt-0.5 font-medium text-white">{fullName}</p>
-        <p className="text-xs text-neutral-500">
+        <p className="text-xs text-ink-muted">
           {passenger.documentType.toUpperCase()} ·{" "}
           {maskDocument(passenger.documentNumber)}
         </p>
@@ -70,7 +69,7 @@ export function ConfirmationPassengers({ confirmation }: ConfirmationPassengersP
   return (
     <section aria-labelledby="conf-passengers-heading" className="space-y-4">
       <div className="flex items-center gap-2">
-        <UsersIcon className="h-4 w-4 text-aether-400" aria-hidden="true" />
+        <UsersIcon className="h-4 w-4 text-aether-300" aria-hidden="true" />
         <Typography
           as="h2"
           id="conf-passengers-heading"
@@ -83,7 +82,7 @@ export function ConfirmationPassengers({ confirmation }: ConfirmationPassengersP
 
       {/* Contact info */}
       <div className="rounded-xl border border-neutral-800 bg-neutral-950/40 p-4">
-        <p className="mb-1 text-xs font-medium uppercase tracking-wide text-neutral-500">
+        <p className="mb-1 text-xs font-medium uppercase tracking-wide text-ink-muted">
           Contact
         </p>
         <p className="text-sm text-neutral-300">{contact.email}</p>

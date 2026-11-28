@@ -31,6 +31,13 @@
   --color-card:     #111827;
   --color-elevated: #1F2937;
 
+  /* Foreground and control edges on the dark surfaces above.
+     ink-muted is the darkest gray that still clears 4.5:1 on elevated.
+     line is a blue-gray border that clears 3:1 on elevated.
+     The Tailwind neutral scale stays unchanged so the light boarding pass keeps its contrast. */
+  --color-ink-muted: #939393;
+  --color-line:      #7C8594;
+
   /* Custom animations */
   --animate-bounce-slow: bounce-slow 1.5s ease-in-out infinite;
   --animate-fade-in-up:  fade-in-up  0.5s ease-out forwards;
@@ -81,9 +88,23 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-aether-500);
+    outline: 2px solid var(--color-aether-300);
     outline-offset: 2px;
     border-radius: 4px;
+  }
+
+  /* Screen tokens are tuned for dark surfaces. On paper the page is white,
+     so restore darker equivalents. Utilities such as print:text-neutral-900
+     live in the utilities layer and still win over these base rules.
+     The boarding pass does not use these classes. */
+  @media print {
+    .text-ink-muted {
+      color: #525252;
+    }
+
+    .text-aether-300 {
+      color: #133bd4;
+    }
   }
 
   /* Scrollbar — subtle dark style */
@@ -112,6 +133,85 @@
     overflow: visible;
     clip: auto;
     white-space: normal;
+  }
+}
+
+/* ─── Boarding pass print ────────────────────────────────────────────────── */
+/* Paper size stays automatic so the print dialog can use A4 or Letter.
+   Barcode strokes are real borders, so they remain if background graphics are off.
+   print-color-adjust only reinforces fills; it is not the source of the ink. */
+
+@page {
+  margin: 12mm;
+  size: auto;
+}
+
+@media print {
+  html,
+  body,
+  #main-content {
+    min-height: 0 !important;
+    height: auto !important;
+    background: #fff !important;
+    color: #171717 !important;
+  }
+
+  .tsqd-parent-container,
+  nextjs-portal,
+  [data-nextjs-dev-overlay],
+  #__next-build-watcher {
+    display: none !important;
+  }
+
+  .boarding-passes > * {
+    margin-top: 0 !important;
+  }
+
+  .boarding-pass {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    break-after: page;
+    page-break-after: always;
+    width: 100%;
+    border: 1px solid #171717;
+    border-radius: 12px;
+    box-shadow: none;
+    background: #fff;
+    color: #171717;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .boarding-pass:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .boarding-pass-header {
+    background: #fff !important;
+    color: #171717 !important;
+    border-bottom: 2px solid #171717;
+  }
+
+  .boarding-pass-header,
+  .boarding-pass-header * {
+    color: #171717 !important;
+  }
+
+  .boarding-pass-disclaimer {
+    background: #fff !important;
+    color: #78350f !important;
+    border-bottom: 1px solid #78350f;
+  }
+
+  .boarding-pass :is(.text-neutral-300, .text-neutral-400, .text-neutral-500) {
+    color: #404040 !important;
+  }
+
+  .boarding-pass-barcode-bar {
+    background: transparent !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }
 

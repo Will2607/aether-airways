@@ -13,8 +13,8 @@ const cardVariants = cva(
         elevated:    "bg-card shadow-[0_4px_24px_rgba(0,0,0,0.4)]",
         bordered:    "bg-card border border-neutral-800",
         interactive: [
-          "bg-card border border-neutral-800",
-          "hover:border-neutral-600 hover:-translate-y-0.5",
+          "bg-card border border-line",
+          "hover:border-neutral-400 hover:-translate-y-0.5",
           "transition-all duration-200 cursor-pointer",
         ].join(" "),
         ghost:       "bg-transparent",

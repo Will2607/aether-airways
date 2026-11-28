@@ -21,7 +21,7 @@ export function MyTripsPage() {
             className="flex h-10 w-10 items-center justify-center rounded-xl bg-aether-900/40"
             aria-hidden="true"
           >
-            <PlaneIcon className="h-5 w-5 text-aether-400" />
+            <PlaneIcon className="h-5 w-5 text-aether-300" />
           </div>
           <div>
             <Typography as="h1" variant="heading-xl" className="text-white">
@@ -68,7 +68,7 @@ export function MyTripsPage() {
         </section>
 
         {/* Limitation note */}
-        <p className="mt-12 text-center text-xs text-neutral-700">
+        <p className="mt-12 text-center text-xs text-ink-muted">
           Bookings are stored locally in this browser session.{" "}
           No account required — data is not synced between devices or browsers.
         </p>

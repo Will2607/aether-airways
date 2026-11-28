@@ -24,7 +24,7 @@ export function ContactSection() {
         Contact details
       </Typography>
       <Typography variant="caption" color="muted">
-        We&apos;ll send your booking confirmation to this email.
+        Saved with your booking. This demo does not send email.
       </Typography>
 
       {/* Email */}

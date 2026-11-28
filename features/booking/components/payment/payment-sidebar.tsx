@@ -40,7 +40,7 @@ export function PaymentSidebar({
       {/* Compact booking overview */}
       <div className="rounded-2xl border border-neutral-800 bg-card p-5 space-y-4">
         <div className="flex items-center gap-2">
-          <PlaneIcon className="h-4 w-4 text-aether-400" aria-hidden="true" />
+          <PlaneIcon className="h-4 w-4 text-aether-300" aria-hidden="true" />
           <Typography
             as="h2"
             variant="label-lg"
@@ -55,7 +55,7 @@ export function PaymentSidebar({
           <span className="text-2xl font-bold tabular-nums text-white">
             {firstLeg.origin.code}
           </span>
-          <PlaneIcon className="h-4 w-4 text-neutral-500" aria-hidden="true" />
+          <PlaneIcon className="h-4 w-4 text-ink-muted" aria-hidden="true" />
           <span className="text-2xl font-bold tabular-nums text-white">
             {lastLeg.destination.code}
           </span>
@@ -63,30 +63,30 @@ export function PaymentSidebar({
 
         <dl className="space-y-1.5 text-sm">
           <div className="flex justify-between">
-            <dt className="text-neutral-500">Date</dt>
+            <dt className="text-ink-muted">Date</dt>
             <dd className="text-neutral-300">{formatShortDate(ctx.departureDate)}</dd>
           </div>
           <div className="flex justify-between">
-            <dt className="text-neutral-500">Cabin</dt>
+            <dt className="text-ink-muted">Cabin</dt>
             <dd className="capitalize text-neutral-300">{ctx.cabin.replace("-", " ")}</dd>
           </div>
           <div className="flex justify-between">
-            <dt className="text-neutral-500">Fare</dt>
+            <dt className="text-ink-muted">Fare</dt>
             <dd className="text-neutral-300">{selection.fare.brand.name}</dd>
           </div>
           <div className="flex justify-between">
-            <dt className="text-neutral-500">Passengers</dt>
+            <dt className="text-ink-muted">Passengers</dt>
             <dd className="text-neutral-300">{priceSummary.totalPassengers}</dd>
           </div>
           {seats && (
             <div className="flex justify-between">
-              <dt className="text-neutral-500">Seats</dt>
+              <dt className="text-ink-muted">Seats</dt>
               <dd className="text-neutral-300">{seats}</dd>
             </div>
           )}
           {extrasCount > 0 && (
             <div className="flex justify-between">
-              <dt className="text-neutral-500">Extras</dt>
+              <dt className="text-ink-muted">Extras</dt>
               <dd className="text-neutral-300">
                 {extrasCount} item{extrasCount !== 1 ? "s" : ""}
               </dd>

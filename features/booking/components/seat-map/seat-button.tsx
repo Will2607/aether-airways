@@ -17,7 +17,7 @@ function SeatIndicator({ status, column }: { status: SeatStatus; column: string 
     return <CheckIcon className="h-3 w-3 text-white" aria-hidden="true" />;
   }
   if (status === "occupied") {
-    return <span className="text-[9px] leading-none text-neutral-500" aria-hidden="true">✕</span>;
+    return <span className="text-[9px] leading-none text-ink-muted" aria-hidden="true">✕</span>;
   }
   if (status === "blocked") {
     return <span className="text-[9px] leading-none text-red-700" aria-hidden="true">—</span>;

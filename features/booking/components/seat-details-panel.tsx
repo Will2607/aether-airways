@@ -34,7 +34,7 @@ export function SeatDetailsPanel({ seat }: SeatDetailsPanelProps) {
   if (!seat) {
     return (
       <div className="flex items-center gap-2 px-4 py-3 bg-card border border-neutral-800 rounded-xl">
-        <InfoIcon className="h-4 w-4 text-neutral-600 shrink-0" aria-hidden="true" />
+        <InfoIcon className="h-4 w-4 text-ink-muted shrink-0" aria-hidden="true" />
         <Typography variant="caption" color="muted">
           Hover or focus a seat to see details.
         </Typography>

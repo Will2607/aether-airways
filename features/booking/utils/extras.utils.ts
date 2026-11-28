@@ -13,6 +13,18 @@ export function getSelectionQty(
   );
 }
 
+/**
+ * Label for who an extra applies to.
+ * Passenger selections store a decimal index ("0", "1", ...).
+ * Anything else, including "booking" and older records with no id, applies to the booking.
+ */
+export function formatExtraAudience(passengerId: string | null | undefined): string {
+  if (passengerId != null && /^\d+$/.test(passengerId)) {
+    return `Passenger ${Number.parseInt(passengerId, 10) + 1}`;
+  }
+  return "All passengers";
+}
+
 /** Whether a specific extra is selected for a specific passenger (qty > 0). */
 export function isExtraSelected(
   selections: ExtraSelection[],

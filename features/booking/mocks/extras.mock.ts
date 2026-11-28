@@ -125,7 +125,7 @@ export const ALL_EXTRAS: BookingExtra[] = [
     selectablePerPassenger: false,
     maxQuantity:            1,
     availability:           "available",
-    terms:                  "Underwritten by SecureTravel Partners. Policy docs emailed on purchase.",
+    terms:                  "Demo coverage only. No policy documents are issued.",
   },
   {
     id:                     "insurance-premium",

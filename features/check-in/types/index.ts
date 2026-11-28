@@ -55,8 +55,14 @@ export interface CheckInRequest {
  * barcodeValue is a deterministic mock string, not encoded personal data.
  */
 export interface BoardingPass {
+  /** Stable id: booking reference, passenger id, and segment index. */
+  id:               string;
   bookingReference: string;
   passengerId:      string;
+  /** Zero-based position in the booked itinerary. */
+  segmentIndex:     number;
+  /** Number of segments in the booked itinerary. */
+  segmentCount:     number;
   /** IATA format: "DOE/JANE" — first/last name only, no document data. */
   passengerName:    string;
   flightNumber:     string;
@@ -65,10 +71,12 @@ export interface BoardingPass {
   originCity:       string;
   destinationCity:  string;
   departureDate:    string;  // "YYYY-MM-DD"
-  /** Boarding time = departure - 30 min. */
+  /** Simulated boarding time = scheduled departure minus 30 minutes. */
   boardingTime:     string;  // "HH:MM"
   departureTime:    string;  // "HH:MM"
+  /** Simulated demo value, not an operational assignment. */
   gate:             string;
+  /** Simulated demo value, not an operational assignment. */
   terminal:         string;
   seat:             string;
   boardingGroup:    BoardingGroup;

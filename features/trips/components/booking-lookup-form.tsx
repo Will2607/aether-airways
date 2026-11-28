@@ -55,10 +55,10 @@ export function BookingLookupForm({ bookings }: BookingLookupFormProps) {
 
   return (
     <div className="rounded-2xl border border-neutral-800 bg-card p-6">
-      <h2 className="mb-1 text-sm font-semibold uppercase tracking-widest text-aether-400">
+      <h2 className="mb-1 text-sm font-semibold uppercase tracking-widest text-aether-300">
         Find a booking
       </h2>
-      <p className="mb-5 text-sm text-neutral-500">
+      <p className="mb-5 text-sm text-ink-muted">
         Enter your booking reference and last name to locate a reservation.
       </p>
 

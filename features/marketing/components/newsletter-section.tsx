@@ -22,7 +22,7 @@ function SuccessMessage() {
       className="flex flex-col items-center gap-4 py-4"
     >
       <div className="flex h-14 w-14 items-center justify-center rounded-full bg-aether-500/20">
-        <CheckIcon className="h-7 w-7 text-aether-400" aria-hidden="true" />
+        <CheckIcon className="h-7 w-7 text-aether-300" aria-hidden="true" />
       </div>
       <Typography variant="heading-sm" as="p">
         You&apos;re on the list!
@@ -71,7 +71,7 @@ export function NewsletterSection() {
             className="flex h-14 w-14 mx-auto mb-6 items-center justify-center rounded-2xl bg-aether-500/15 ring-1 ring-aether-500/30"
             aria-hidden="true"
           >
-            <MailIcon className="h-7 w-7 text-aether-400" />
+            <MailIcon className="h-7 w-7 text-aether-300" />
           </div>
 
           <Badge variant="primary" className="mb-5">

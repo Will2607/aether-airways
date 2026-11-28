@@ -65,7 +65,7 @@ export function TripActions({ trip, checkIn }: TripActionsProps) {
               Online check-in
             </Button>
             {eligibility?.reason && (
-              <p className="text-xs text-neutral-600">{eligibility.reason}</p>
+              <p className="text-xs text-ink-muted">{eligibility.reason}</p>
             )}
           </div>
         )}
@@ -90,7 +90,7 @@ export function TripActions({ trip, checkIn }: TripActionsProps) {
               Manage booking
             </Button>
             {manageEligibility?.reason && (
-              <p className="text-xs text-neutral-600">{manageEligibility.reason}</p>
+              <p className="text-xs text-ink-muted">{manageEligibility.reason}</p>
             )}
           </div>
         )}
@@ -106,10 +106,10 @@ export function TripActions({ trip, checkIn }: TripActionsProps) {
         <button
           type="button"
           onClick={() => window.print()}
-          className="flex items-center gap-1.5 rounded-xl border border-neutral-700 px-4 py-2 text-sm
-                     font-medium text-neutral-400 transition-colors hover:border-neutral-600
+          className="flex items-center gap-1.5 rounded-xl border border-line px-4 py-2 text-sm
+                     font-medium text-neutral-400 transition-colors hover:border-neutral-400
                      hover:text-white focus-visible:outline-none focus-visible:ring-2
-                     focus-visible:ring-aether-500"
+                     focus-visible:ring-aether-300"
         >
           <PrinterIcon className="h-4 w-4" aria-hidden="true" />
           Print itinerary

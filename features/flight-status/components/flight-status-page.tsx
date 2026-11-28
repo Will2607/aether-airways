@@ -43,7 +43,7 @@ export function FlightStatusPage() {
             className="flex h-10 w-10 items-center justify-center rounded-xl bg-aether-900/40"
             aria-hidden="true"
           >
-            <PlaneIcon className="h-5 w-5 text-aether-400" />
+            <PlaneIcon className="h-5 w-5 text-aether-300" />
           </div>
           <div>
             <Typography as="h1" variant="heading-xl" className="text-white">
@@ -77,10 +77,10 @@ export function FlightStatusPage() {
                 aria-selected={mode === m}
                 onClick={() => switchMode(m)}
                 className={cn(
-                  "flex-1 rounded-lg px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-500",
+                  "flex-1 rounded-lg px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-300",
                   mode === m
                     ? "bg-aether-900/60 text-aether-300"
-                    : "text-neutral-500 hover:text-neutral-300"
+                    : "text-ink-muted hover:text-neutral-300"
                 )}
               >
                 {m === "flight_number" ? "By flight number" : "By route"}

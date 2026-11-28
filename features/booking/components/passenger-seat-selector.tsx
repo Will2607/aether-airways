@@ -24,16 +24,22 @@ function PassengerRow({ passenger, selection, isActive, onActivate, onClear }: P
   const hasSeated = Boolean(selection);
 
   return (
-    <li>
+    <li
+      className={cn(
+        "flex items-center rounded-xl transition-all duration-150",
+        isActive
+          ? "bg-aether-900/60 ring-1 ring-aether-600/50"
+          : "hover:bg-neutral-800/60",
+        hasSeated && "pr-3"
+      )}
+    >
       <button
         type="button"
         onClick={onActivate}
         className={cn(
-          "w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all duration-150",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-500",
-          isActive
-            ? "bg-aether-900/60 ring-1 ring-aether-600/50"
-            : "hover:bg-neutral-800/60"
+          "flex min-w-0 flex-1 items-center gap-3 py-2.5 pl-3 text-left rounded-lg",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-300",
+          hasSeated ? "pr-1" : "pr-3"
         )}
         aria-current={isActive ? "true" : undefined}
         aria-label={`${passenger.label} — ${passenger.name}${hasSeated ? `, seated at ${selection!.seatLabel}` : ", no seat selected"}. ${isActive ? "Active" : "Click to select"}`}
@@ -45,14 +51,14 @@ function PassengerRow({ passenger, selection, isActive, onActivate, onClear }: P
             hasSeated
               ? "bg-aether-500 border-aether-400"
               : isActive
-                ? "border-aether-500 bg-aether-500/10"
-                : "border-neutral-700 bg-neutral-800"
+                ? "border-aether-300 bg-aether-500/10"
+                : "border-line bg-neutral-800"
           )}
           aria-hidden="true"
         >
           {hasSeated
             ? <CheckIcon className="h-3.5 w-3.5 text-white" />
-            : <span className={cn("text-[10px] font-bold", isActive ? "text-aether-400" : "text-neutral-500")}>
+            : <span className={cn("text-[10px] font-bold", isActive ? "text-aether-300" : "text-ink-muted")}>
                 {passenger.id}
               </span>
           }
@@ -60,33 +66,34 @@ function PassengerRow({ passenger, selection, isActive, onActivate, onClear }: P
 
         {/* Info */}
         <div className="flex-1 min-w-0">
-          <Typography variant="label-sm" className={cn("font-semibold leading-tight", isActive ? "text-aether-300" : "text-white")}>
+          <Typography variant="label-sm" as="p" className={cn("font-semibold leading-tight", isActive ? "text-aether-300" : "text-white")}>
             {passenger.label}
           </Typography>
-          <Typography variant="caption" color="muted" className="truncate leading-tight">
+          <Typography variant="caption" as="p" color="muted" className="mt-0.5 truncate leading-tight">
             {passenger.name}
           </Typography>
         </div>
 
         {/* Seat badge or placeholder */}
         {hasSeated ? (
-          <div className="flex items-center gap-1 shrink-0">
-            <Badge variant="primary" size="sm">{selection!.seatLabel}</Badge>
-            <button
-              type="button"
-              onClick={(e) => { e.stopPropagation(); onClear(); }}
-              className="h-5 w-5 rounded-full flex items-center justify-center text-neutral-500 hover:text-white hover:bg-neutral-700 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-aether-500"
-              aria-label={`Remove seat ${selection!.seatLabel} for ${passenger.label}`}
-            >
-              <XIcon className="h-3 w-3" />
-            </button>
-          </div>
+          <Badge variant="primary" size="sm">{selection!.seatLabel}</Badge>
         ) : (
           <Typography variant="caption" color="muted" className="shrink-0 italic">
             {isActive ? "Select below" : "—"}
           </Typography>
         )}
       </button>
+
+      {hasSeated && (
+        <button
+          type="button"
+          onClick={onClear}
+          className="h-5 w-5 shrink-0 rounded-full flex items-center justify-center text-ink-muted hover:text-white hover:bg-neutral-700 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-aether-300"
+          aria-label={`Remove seat ${selection!.seatLabel} for ${passenger.label}`}
+        >
+          <XIcon className="h-3 w-3" />
+        </button>
+      )}
     </li>
   );
 }

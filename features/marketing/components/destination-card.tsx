@@ -19,7 +19,7 @@ export function DestinationCard({ destination, className }: DestinationCardProps
     <article
       className={cn(
         "group relative aspect-[3/4] rounded-2xl overflow-hidden",
-        "focus-within:ring-2 focus-within:ring-aether-500 focus-within:ring-offset-2 focus-within:ring-offset-surface",
+        "focus-within:ring-2 focus-within:ring-aether-300 focus-within:ring-offset-2 focus-within:ring-offset-surface",
         className
       )}
     >

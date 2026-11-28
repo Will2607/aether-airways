@@ -41,7 +41,7 @@ function CounterRow({
     <div className="flex items-center justify-between py-3.5">
       <div>
         <p className="text-sm font-medium text-white">{label}</p>
-        <p className="text-xs text-neutral-500">{sublabel}</p>
+        <p className="text-xs text-ink-muted">{sublabel}</p>
       </div>
       <div className="flex items-center gap-3">
         <button
@@ -49,7 +49,7 @@ function CounterRow({
           onClick={onDecrement}
           disabled={value <= min}
           aria-label={`Decrease ${label} count`}
-          className="h-8 w-8 rounded-full border border-neutral-700 flex items-center justify-center text-neutral-400 hover:border-neutral-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-150"
+          className="h-8 w-8 rounded-full border border-line flex items-center justify-center text-neutral-400 hover:border-neutral-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-150"
         >
           <MinusIcon className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
@@ -65,7 +65,7 @@ function CounterRow({
           onClick={onIncrement}
           disabled={value >= max}
           aria-label={`Increase ${label} count`}
-          className="h-8 w-8 rounded-full border border-neutral-700 flex items-center justify-center text-neutral-400 hover:border-aether-500 hover:text-aether-400 disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-150"
+          className="h-8 w-8 rounded-full border border-line flex items-center justify-center text-neutral-400 hover:border-aether-300 hover:text-aether-200 disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-150"
         >
           <PlusIcon className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
@@ -137,23 +137,23 @@ export function PassengersSelector({
         className={cn(
           "w-full flex items-start gap-2.5 px-4 py-3 rounded-xl bg-elevated border transition-all duration-200 text-left",
           open
-            ? "border-aether-500 ring-2 ring-aether-500/20"
-            : "border-neutral-700 hover:border-neutral-500"
+            ? "border-aether-300 ring-2 ring-aether-300/35"
+            : "border-line hover:border-neutral-400"
         )}
       >
         <UsersIcon
-          className="h-4 w-4 text-neutral-500 shrink-0 mt-0.5"
+          className="h-4 w-4 text-ink-muted shrink-0 mt-0.5"
           aria-hidden="true"
         />
         <div className="flex-1 min-w-0">
-          <p className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider mb-0.5">
+          <p className="text-[11px] font-semibold text-ink-muted uppercase tracking-wider mb-0.5">
             Passengers & Class
           </p>
           <p className="text-sm font-medium text-white truncate">{summary}</p>
         </div>
         <ChevronDownIcon
           className={cn(
-            "h-4 w-4 text-neutral-500 shrink-0 mt-1 transition-transform duration-200",
+            "h-4 w-4 text-ink-muted shrink-0 mt-1 transition-transform duration-200",
             open && "rotate-180"
           )}
           aria-hidden="true"
@@ -166,9 +166,9 @@ export function PassengersSelector({
           role="dialog"
           aria-label="Select passengers and cabin class"
           aria-modal="true"
-          className="absolute top-full right-0 mt-2 w-80 bg-elevated border border-neutral-700 rounded-2xl shadow-2xl z-50 p-4"
+          className="absolute top-full right-0 mt-2 w-80 bg-elevated border border-line rounded-2xl shadow-2xl z-50 p-4"
         >
-          <p className="text-xs font-semibold text-neutral-500 uppercase tracking-wider mb-1">
+          <p className="text-xs font-semibold text-ink-muted uppercase tracking-wider mb-1">
             Passengers
           </p>
           <div className="divide-y divide-neutral-700/50">
@@ -199,7 +199,7 @@ export function PassengersSelector({
 
           {/* Cabin class */}
           <div className="mt-4 pt-4 border-t border-neutral-700/50">
-            <p className="text-xs font-semibold text-neutral-500 uppercase tracking-wider mb-3">
+            <p className="text-xs font-semibold text-ink-muted uppercase tracking-wider mb-3">
               Cabin Class
             </p>
             <div className="grid grid-cols-2 gap-2">
@@ -213,7 +213,7 @@ export function PassengersSelector({
                     "px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 text-center",
                     cabinClass === c.value
                       ? "bg-aether-500 text-white shadow-[0_0_12px_rgba(26,75,245,0.4)]"
-                      : "text-neutral-400 hover:text-white hover:bg-white/10 border border-neutral-700"
+                      : "text-neutral-400 hover:text-white hover:bg-white/10 border border-line"
                   )}
                 >
                   {c.label}

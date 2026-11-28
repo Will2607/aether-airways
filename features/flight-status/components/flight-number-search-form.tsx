@@ -34,7 +34,7 @@ export function FlightNumberSearchForm({ onSearch }: FlightNumberSearchFormProps
           <label htmlFor="fs-number" className={labelClass}>Flight number</label>
           <div className="relative">
             <span
-              className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm font-semibold text-neutral-500"
+              className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm font-semibold text-ink-muted"
               aria-hidden="true"
             >
               AE
@@ -55,7 +55,7 @@ export function FlightNumberSearchForm({ onSearch }: FlightNumberSearchFormProps
               {errors.flightInput.message}
             </p>
           )}
-          <p className="mt-1 text-xs text-neutral-600">
+          <p className="mt-1 text-xs text-ink-muted">
             Enter 201, AE201 or AE&nbsp;201
           </p>
         </div>

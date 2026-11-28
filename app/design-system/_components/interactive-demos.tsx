@@ -44,7 +44,7 @@ export function ChipRemovableDemo() {
       ))}
       {tags.length === 0 && (
         <button
-          className="text-xs text-neutral-500 hover:text-white transition-colors"
+          className="text-xs text-ink-muted hover:text-white transition-colors"
           onClick={() => setTags(["Economy", "Direct", "Morning"])}
         >
           Reset chips

@@ -53,7 +53,7 @@ function CheckRow({
         type="checkbox"
         checked={checked}
         onChange={onToggle}
-        className="h-4 w-4 rounded border-neutral-700 bg-elevated accent-aether-500 cursor-pointer"
+        className="h-4 w-4 rounded border-line bg-elevated accent-aether-500 cursor-pointer"
       />
       <span className="flex-1 min-w-0">
         <Typography variant="body-sm" className="group-hover:text-white transition-colors block">
@@ -99,7 +99,7 @@ export function FlightFilters({ flights, filters, onChange, onClose }: FlightFil
             <button
               type="button"
               onClick={reset}
-              className="text-xs text-aether-400 hover:text-aether-300 transition-colors"
+              className="text-xs text-aether-300 hover:text-aether-200 transition-colors"
               aria-label="Reset all filters"
             >
               Reset all
@@ -109,7 +109,7 @@ export function FlightFilters({ flights, filters, onChange, onClose }: FlightFil
             <button
               type="button"
               onClick={onClose}
-              className="lg:hidden p-1 text-neutral-500 hover:text-white transition-colors"
+              className="lg:hidden p-1 text-ink-muted hover:text-white transition-colors"
               aria-label="Close filters"
             >
               <XIcon className="h-4 w-4" />

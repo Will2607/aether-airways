@@ -73,7 +73,7 @@ export function TravelDeclarations({ onBack, onConfirm }: TravelDeclarationsProp
                   {...register(field)}
                   id={field}
                   type="checkbox"
-                  className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-neutral-600"
+                  className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-line"
                   aria-describedby={errors[field] ? `${field}-error` : undefined}
                 />
                 <label htmlFor={field} className="cursor-pointer text-sm leading-relaxed text-neutral-300">

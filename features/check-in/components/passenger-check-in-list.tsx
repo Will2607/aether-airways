@@ -56,11 +56,11 @@ export function PassengerCheckInList({
                 aria-pressed={isSelected}
                 disabled={!isMultiple}
                 className={cn(
-                  "w-full rounded-xl border px-4 py-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-500",
+                  "w-full rounded-xl border px-4 py-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-300",
                   isSelected
                     ? "border-aether-700/60 bg-aether-900/20"
                     : "border-neutral-800 bg-neutral-950/40",
-                  isMultiple && "cursor-pointer hover:border-neutral-700"
+                  isMultiple && "cursor-pointer hover:border-line"
                 )}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -69,7 +69,7 @@ export function PassengerCheckInList({
                       <span className="font-medium text-white">{fullName}</span>
                       <Badge variant="secondary" size="sm">{typeLabel} {i + 1}</Badge>
                     </div>
-                    <p className="text-xs text-neutral-500">
+                    <p className="text-xs text-ink-muted">
                       {p.documentType.toUpperCase()} · {maskDoc(p.documentNumber)}
                     </p>
                   </div>
@@ -79,7 +79,7 @@ export function PassengerCheckInList({
                       <div
                         className={cn(
                           "flex h-5 w-5 items-center justify-center rounded border-2",
-                          isSelected ? "border-aether-500 bg-aether-500" : "border-neutral-600"
+                          isSelected ? "border-aether-300 bg-aether-500" : "border-line"
                         )}
                         aria-hidden="true"
                       >

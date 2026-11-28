@@ -31,7 +31,7 @@ export function ExtraCategorySection({ config, children }: ExtraCategorySectionP
           className="h-9 w-9 rounded-xl bg-aether-900/40 border border-aether-800/40 flex items-center justify-center shrink-0"
           aria-hidden="true"
         >
-          <Icon className="h-4.5 w-4.5 text-aether-400" aria-hidden={true} />
+          <Icon className="h-4.5 w-4.5 text-aether-300" aria-hidden={true} />
         </div>
         <div>
           <Typography
@@ -42,7 +42,7 @@ export function ExtraCategorySection({ config, children }: ExtraCategorySectionP
           >
             {config.label}
           </Typography>
-          <Typography variant="caption" color="muted" className="leading-tight">
+          <Typography variant="caption" as="p" color="muted" className="mt-0.5 leading-tight">
             {config.description}
           </Typography>
         </div>

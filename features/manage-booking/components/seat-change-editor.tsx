@@ -26,7 +26,7 @@ function SeatButton({
     preferred:       "border-violet-700/60 bg-violet-900/20 text-violet-300",
     "exit-row":      "border-amber-700/60 bg-amber-900/20 text-amber-300",
     "extra-legroom": "border-emerald-700/60 bg-emerald-900/20 text-emerald-300",
-    standard:        "border-neutral-700 bg-neutral-900 text-neutral-300",
+    standard:        "border-line bg-neutral-900 text-neutral-300",
   };
 
   if (unavailable) {
@@ -46,9 +46,9 @@ function SeatButton({
       type="button"
       onClick={onClick}
       className={cn(
-        "flex h-8 w-8 items-center justify-center rounded border text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-500",
+        "flex h-8 w-8 items-center justify-center rounded border text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-300",
         isCurrentPassenger
-          ? "border-aether-500 bg-aether-600 text-white ring-1 ring-aether-400"
+          ? "border-aether-300 bg-aether-600 text-white ring-1 ring-aether-400"
           : typeColors[seat.type]
       )}
       aria-label={`Seat ${seat.label}${seat.price.amount > 0 ? `, $${seat.price.amount}` : ", included"}`}
@@ -89,11 +89,11 @@ function SeatGrid({
           <span className="flex items-center gap-1 text-violet-400"><span className="h-2 w-2 rounded-sm bg-violet-900/40 border border-violet-700/60 inline-block" />Preferred +$25</span>
           <span className="flex items-center gap-1 text-amber-400"><span className="h-2 w-2 rounded-sm bg-amber-900/40 border border-amber-700/60 inline-block" />Exit row +$35</span>
           <span className="flex items-center gap-1 text-emerald-400"><span className="h-2 w-2 rounded-sm bg-emerald-900/40 border border-emerald-700/60 inline-block" />Extra legroom +$50</span>
-          <span className="flex items-center gap-1 text-neutral-400"><span className="h-2 w-2 rounded-sm bg-neutral-900 border border-neutral-700 inline-block" />Standard</span>
+          <span className="flex items-center gap-1 text-neutral-400"><span className="h-2 w-2 rounded-sm bg-neutral-900 border border-line inline-block" />Standard</span>
         </div>
 
         {/* Column headers */}
-        <div className="flex gap-1 pl-8 text-xs text-neutral-600">
+        <div className="flex gap-1 pl-8 text-xs text-ink-muted">
           {MOCK_CABIN_SEAT_MAP.leftColumns.map((c) => (
             <div key={c} className="flex h-5 w-8 items-center justify-center">{c}</div>
           ))}
@@ -105,7 +105,7 @@ function SeatGrid({
 
         {visibleRows.map((row) => (
           <div key={row.rowNumber} className="flex items-center gap-1">
-            <span className="w-7 text-right text-xs text-neutral-600">{row.rowNumber}</span>
+            <span className="w-7 text-right text-xs text-ink-muted">{row.rowNumber}</span>
             {MOCK_CABIN_SEAT_MAP.leftColumns.map((col) => {
               const seat = row.seats.find((s) => s.column === col)!;
               return (
@@ -167,7 +167,7 @@ export function SeatChangeEditor({ booking, seatsDraft, onUpdate }: SeatChangeEd
         <h2 id="seat-editor-heading" className="text-lg font-semibold text-white">
           Change seats
         </h2>
-        <p className="mt-1 text-sm text-neutral-500">
+        <p className="mt-1 text-sm text-ink-muted">
           Select a passenger, then choose a new seat. Changes apply only when you confirm on the Review step.
         </p>
       </div>
@@ -199,16 +199,16 @@ export function SeatChangeEditor({ booking, seatsDraft, onUpdate }: SeatChangeEd
               aria-pressed={activePax === id}
               onClick={() => setActivePax(id)}
               className={cn(
-                "flex flex-col items-start rounded-xl border px-4 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-500",
+                "flex flex-col items-start rounded-xl border px-4 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-300",
                 activePax === id
                   ? "border-aether-600 bg-aether-900/30 text-aether-200"
-                  : "border-neutral-800 bg-card text-neutral-400 hover:border-neutral-700"
+                  : "border-neutral-800 bg-card text-neutral-400 hover:border-line"
               )}
             >
               <span className="font-medium">Passenger {i + 1}</span>
-              <span className="text-xs text-neutral-500">
+              <span className="text-xs text-ink-muted">
                 {changed ? (
-                  <><span className="line-through text-neutral-700">{orig!.seatLabel}</span>{" → "}<span className="text-aether-400">{draft!.seatLabel}</span></>
+                  <><span className="line-through text-ink-muted">{orig!.seatLabel}</span>{" → "}<span className="text-aether-300">{draft!.seatLabel}</span></>
                 ) : (
                   `Seat ${draft?.seatLabel ?? orig?.seatLabel ?? "—"}`
                 )}

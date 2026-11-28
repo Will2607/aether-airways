@@ -5,7 +5,7 @@ import { PlaneIcon } from "@/shared/icons";
 
 /* ── Variants ───────────────────────────────────────────────────────────── */
 
-const logoVariants = cva("flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-500 rounded-lg", {
+const logoVariants = cva("flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-300 rounded-lg", {
   variants: {
     size: {
       sm: "gap-1.5",
@@ -50,7 +50,7 @@ export function Logo({ href = "/", size = "md", iconOnly = false, className }: L
       />
       {!iconOnly && (
         <span className={cn("font-extrabold tracking-tight text-white", textSizes[size ?? "md"])}>
-          Aether<span className="text-aether-400">Airways</span>
+          Aether<span className="text-aether-300">Airways</span>
         </span>
       )}
     </>

@@ -40,10 +40,10 @@ export function CheckInLookupForm({
 
   return (
     <div className="rounded-2xl border border-neutral-800 bg-card p-6">
-      <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-aether-400">
+      <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-aether-300">
         Find your booking
       </p>
-      <p className="mb-5 text-sm text-neutral-500">
+      <p className="mb-5 text-sm text-ink-muted">
         Enter your booking reference and last name to begin check-in.
       </p>
 

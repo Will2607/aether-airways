@@ -16,7 +16,7 @@ function BenefitCard({ benefit }: { benefit: BenefitData }) {
         className="flex h-12 w-12 items-center justify-center rounded-xl bg-aether-500/10 group-hover:bg-aether-500/20 transition-colors duration-300"
         aria-hidden="true"
       >
-        <Icon className="h-6 w-6 text-aether-400" />
+        <Icon className="h-6 w-6 text-aether-300" />
       </div>
 
       {/* Text */}

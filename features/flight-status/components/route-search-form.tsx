@@ -58,7 +58,7 @@ export function RouteSearchForm({ onSearch }: RouteSearchFormProps) {
 
         <div className="flex flex-col justify-end">
           <div className="hidden items-center justify-center sm:flex" aria-hidden="true">
-            <ArrowRightIcon className="h-5 w-5 text-neutral-600" />
+            <ArrowRightIcon className="h-5 w-5 text-ink-muted" />
           </div>
           <label htmlFor="fs-destination" className={labelClass}>Destination</label>
           <Input

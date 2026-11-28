@@ -16,7 +16,7 @@ function Row({
     <div
       className={cn(
         "flex items-baseline justify-between py-2 text-sm",
-        variant === "bold" && "border-t border-neutral-700 pt-3 mt-1",
+        variant === "bold" && "border-t border-line pt-3 mt-1",
       )}
     >
       <span className={cn(
@@ -49,7 +49,7 @@ export function PriceDifferenceSummary({ diff, currency }: PriceDifferenceSummar
 
   return (
     <div className="rounded-2xl border border-neutral-800 bg-card px-5 py-4" aria-label="Price summary">
-      <h3 className="mb-2 text-sm font-semibold uppercase tracking-wider text-neutral-500">
+      <h3 className="mb-2 text-sm font-semibold uppercase tracking-wider text-ink-muted">
         Price impact
       </h3>
 
@@ -70,7 +70,7 @@ export function PriceDifferenceSummary({ diff, currency }: PriceDifferenceSummar
       <Row label="New total" amount={diff.newTotal} currency={currency} variant="bold" />
 
       {hasCredit && (
-        <p className="mt-3 text-xs text-neutral-600">
+        <p className="mt-3 text-xs text-ink-muted">
           ⚠ Estimated credit is for reference only. No refund is processed in this demo.
         </p>
       )}

@@ -109,7 +109,7 @@ export function LanguageMenu({
         className={cn(
           "flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm text-neutral-400 transition-colors",
           "hover:text-white hover:bg-white/10",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-500",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-300",
           open && "bg-white/10 text-white"
         )}
         aria-label="Change language"
@@ -132,7 +132,7 @@ export function LanguageMenu({
           onKeyDown={onMenuKeyDown}
           className={cn(
             "absolute z-50 w-64 max-w-[calc(100vw-2rem)] max-h-[min(20rem,60vh)] overflow-y-auto",
-            "rounded-2xl border border-neutral-700 bg-elevated py-1.5 shadow-2xl",
+            "rounded-2xl border border-line bg-elevated py-1.5 shadow-2xl",
             placement === "bottom" ? "top-full mt-2" : "bottom-full mb-2",
             align === "end" ? "right-0" : "left-0"
           )}
@@ -163,7 +163,7 @@ export function LanguageMenu({
                 <CheckIcon
                   className={cn(
                     "h-3.5 w-3.5 shrink-0",
-                    language.available ? "text-aether-400" : "invisible"
+                    language.available ? "text-aether-300" : "invisible"
                   )}
                   aria-hidden="true"
                 />

@@ -8,7 +8,7 @@ export const buttonVariants = cva(
   [
     "inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap",
     "transition-all duration-200 select-none",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-300 focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
     "disabled:opacity-50 disabled:pointer-events-none",
   ].join(" "),
   {
@@ -20,12 +20,12 @@ export const buttonVariants = cva(
           "shadow-[0_0_0_0_rgba(26,75,245,0)] hover:shadow-[0_0_20px_rgba(26,75,245,0.4)]",
         ].join(" "),
         secondary: [
-          "bg-elevated text-neutral-100 border border-neutral-700",
-          "hover:bg-neutral-700 hover:border-neutral-500",
+          "bg-elevated text-neutral-100 border border-line",
+          "hover:bg-neutral-700 hover:border-neutral-400",
         ].join(" "),
         outline: [
-          "border border-aether-500 text-aether-400 bg-transparent",
-          "hover:bg-aether-500/10 hover:text-aether-300",
+          "border border-aether-300 text-aether-300 bg-transparent",
+          "hover:bg-aether-500/10 hover:text-aether-200",
         ].join(" "),
         ghost: [
           "text-neutral-300 bg-transparent",

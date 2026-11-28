@@ -24,7 +24,7 @@ export function ManageBookingUnavailable({
         className="flex h-14 w-14 items-center justify-center rounded-full border border-neutral-800 bg-neutral-900"
         aria-hidden="true"
       >
-        <AlertCircleIcon className="h-7 w-7 text-neutral-500" />
+        <AlertCircleIcon className="h-7 w-7 text-ink-muted" />
       </div>
       <div className="space-y-2">
         <Typography variant="heading-sm" className="text-white">{title}</Typography>

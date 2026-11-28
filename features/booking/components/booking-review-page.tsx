@@ -42,7 +42,7 @@ export function BookingReviewPage() {
           </header>
 
           <div className="grid lg:grid-cols-[1fr_360px] gap-6 items-start">
-            <ItinerarySummary selection={selection} />
+            <ItinerarySummary selection={selection} showBackToResults />
                   <PriceSummary
                     summary={summary}
                     fare={selection.fare}

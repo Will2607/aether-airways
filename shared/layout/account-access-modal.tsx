@@ -108,7 +108,7 @@ export function AccountAccessModal({
           ref={closeRef}
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-500"
+          className="absolute top-4 right-4 p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-300"
           aria-label="Close"
         >
           <XIcon className="h-5 w-5" aria-hidden="true" />

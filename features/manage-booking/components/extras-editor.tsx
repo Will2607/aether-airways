@@ -28,7 +28,7 @@ function QuantityControl({
         onClick={onDecrease}
         disabled={qty <= 0}
         aria-label={`Decrease ${label}`}
-        className="flex h-7 w-7 items-center justify-center rounded-lg border border-neutral-700 text-neutral-400 transition-colors hover:border-neutral-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-500"
+        className="flex h-7 w-7 items-center justify-center rounded-lg border border-line text-neutral-400 transition-colors hover:border-neutral-400 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-300"
       >
         <MinusIcon className="h-3.5 w-3.5" aria-hidden="true" />
       </button>
@@ -38,7 +38,7 @@ function QuantityControl({
         onClick={onIncrease}
         disabled={qty >= max}
         aria-label={`Increase ${label}`}
-        className="flex h-7 w-7 items-center justify-center rounded-lg border border-neutral-700 text-neutral-400 transition-colors hover:border-neutral-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-500"
+        className="flex h-7 w-7 items-center justify-center rounded-lg border border-line text-neutral-400 transition-colors hover:border-neutral-400 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-300"
       >
         <PlusIcon className="h-3.5 w-3.5" aria-hidden="true" />
       </button>
@@ -62,9 +62,9 @@ function ExtraRow({
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-neutral-200 truncate">{extra.name}</p>
         {passengerLabel && (
-          <p className="text-xs text-neutral-600">{passengerLabel}</p>
+          <p className="text-xs text-ink-muted">{passengerLabel}</p>
         )}
-        <p className="mt-0.5 text-xs text-aether-400 font-semibold">
+        <p className="mt-0.5 text-xs text-aether-300 font-semibold">
           {extra.price > 0 ? `${extra.currency} ${extra.price.toFixed(2)}/unit` : "Included"}
         </p>
       </div>
@@ -111,7 +111,7 @@ export function ExtrasEditor({ booking, extrasDraft, onQuantityChange }: ExtrasE
         <h2 id="extras-editor-heading" className="text-lg font-semibold text-white">
           Manage extras
         </h2>
-        <p className="mt-1 text-sm text-neutral-500">
+        <p className="mt-1 text-sm text-ink-muted">
           Add, remove, or adjust quantities. Pricing shown is per unit. Changes take effect on the Review step.
         </p>
       </div>

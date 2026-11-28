@@ -15,10 +15,10 @@ export function CheckInStatusMessage({ status, error, onRetry }: CheckInStatusMe
         aria-busy="true"
         className="flex flex-col items-center justify-center gap-4 rounded-2xl border border-aether-700/30 bg-aether-900/20 px-6 py-10 text-center"
       >
-        <LoaderIcon className="h-8 w-8 animate-spin text-aether-400" aria-hidden="true" />
+        <LoaderIcon className="h-8 w-8 animate-spin text-aether-300" aria-hidden="true" />
         <div className="space-y-1">
           <p className="font-medium text-white">Processing your check-in…</p>
-          <p className="text-sm text-neutral-500">This will only take a moment. Please do not close this tab.</p>
+          <p className="text-sm text-ink-muted">This will only take a moment. Please do not close this tab.</p>
         </div>
       </div>
     );

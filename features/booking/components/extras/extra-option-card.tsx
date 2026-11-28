@@ -38,16 +38,16 @@ export function ExtraOptionCard({
     <div
       className={cn(
         "bg-card border rounded-2xl p-4 transition-all duration-150",
-        isUnavailable ? "border-neutral-800 opacity-60" : "border-neutral-800 hover:border-neutral-700"
+        isUnavailable ? "border-neutral-800 opacity-60" : "border-line hover:border-neutral-400"
       )}
     >
       {/* ── Header ──────────────────────────────────────────────────── */}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <Typography variant="label-lg" className="font-semibold text-white leading-tight">
+          <Typography variant="label-lg" as="p" className="font-semibold text-white leading-tight">
             {extra.name}
           </Typography>
-          <Typography variant="caption" color="secondary" className="mt-0.5 leading-snug">
+          <Typography variant="caption" as="p" color="secondary" className="mt-1 leading-snug">
             {extra.description}
           </Typography>
         </div>
@@ -70,7 +70,7 @@ export function ExtraOptionCard({
 
       {/* ── Unavailable notice ───────────────────────────────────────── */}
       {isUnavailable && (
-        <div className="flex items-center gap-1.5 mt-3 text-neutral-500">
+        <div className="flex items-center gap-1.5 mt-3 text-ink-muted">
           <InfoIcon className="h-3.5 w-3.5" aria-hidden="true" />
           <Typography variant="caption" color="muted">Not available for this flight.</Typography>
         </div>
@@ -86,10 +86,10 @@ export function ExtraOptionCard({
             aria-label={`${isBookingSelected ? "Remove" : "Add"} ${extra.name} to booking`}
             className={cn(
               "w-full flex items-center justify-center gap-2 h-10 rounded-xl border text-sm font-medium",
-              "transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-500",
+              "transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-300",
               isBookingSelected
-                ? "bg-aether-500/20 border-aether-500/50 text-aether-300"
-                : "bg-neutral-800 border-neutral-700 text-neutral-300 hover:border-aether-700 hover:text-aether-300"
+                ? "bg-aether-500/20 border-aether-300 text-aether-300"
+                : "bg-neutral-800 border-line text-neutral-300 hover:border-aether-300 hover:text-aether-200"
             )}
           >
             {isBookingSelected && <CheckIcon className="h-4 w-4" aria-hidden="true" />}

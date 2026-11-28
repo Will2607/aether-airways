@@ -1,4 +1,5 @@
 import { PlaneIcon } from "@/shared/icons";
+import { formatDate } from "@/shared/utils/format-date";
 import type { BoardingPass } from "@/features/check-in/types";
 
 /* ── Mock barcode (CSS, deterministic, no sensitive data) ──────────────── */
@@ -7,7 +8,7 @@ function MockBarcode({ value }: { value: string }) {
   const padded = value.padEnd(32, "0");
   return (
     <div
-      className="flex h-12 items-end gap-[2px] text-neutral-800 print:text-black"
+      className="boarding-pass-barcode flex h-12 items-end gap-[2px] text-neutral-800"
       role="img"
       aria-label="Boarding pass barcode (mock)"
     >
@@ -15,14 +16,18 @@ function MockBarcode({ value }: { value: string }) {
         const code = ch.charCodeAt(0);
         const wide = code % 5 === 0;
         const tall = code % 3 !== 0;
+        const thickness = wide ? 3 : 2;
         return (
-          <div
+          <span
             key={i}
+            className="boarding-pass-barcode-bar"
             style={{
-              width:           wide ? "3px" : "2px",
-              height:          tall ? "100%" : "75%",
-              backgroundColor: "currentColor",
-              flexShrink:      0,
+              display: "inline-block",
+              boxSizing: "content-box",
+              width: 0,
+              height: tall ? "100%" : "75%",
+              borderLeft: `${thickness}px solid #171717`,
+              flexShrink: 0,
             }}
           />
         );
@@ -51,30 +56,32 @@ interface BoardingPassCardProps {
 }
 
 export function BoardingPassCard({ pass }: BoardingPassCardProps) {
-  const departureDateFormatted = new Date(pass.departureDate + "T12:00:00").toLocaleDateString(
-    "en-US",
-    { day: "2-digit", month: "short", year: "numeric" }
-  );
+  const departureDateFormatted = formatDate(pass.departureDate, "medium");
 
   return (
     <article
-      className="w-full overflow-hidden rounded-2xl bg-white text-neutral-900 shadow-xl
-                 ring-1 ring-neutral-200 print:shadow-none print:ring-0 print:break-inside-avoid"
+      className="boarding-pass w-full overflow-hidden rounded-2xl bg-white text-neutral-900 shadow-xl
+                 ring-1 ring-neutral-200"
       aria-label={`Boarding pass for ${pass.passengerName}, flight ${pass.flightNumber}`}
     >
       {/* Top banner */}
-      <div className="flex items-center justify-between bg-neutral-900 px-5 py-3 print:bg-black">
+      <div className="boarding-pass-header flex items-center justify-between bg-neutral-900 px-5 py-3">
         <div className="flex items-center gap-2">
           <PlaneIcon className="h-4 w-4 text-white" aria-hidden="true" />
           <span className="text-sm font-semibold tracking-wide text-white">AetherAirways</span>
         </div>
-        <span className="text-xs font-bold uppercase tracking-widest text-neutral-400">
-          Boarding Pass
+        <span className="text-right">
+          <span className="block text-xs font-bold uppercase tracking-widest text-neutral-400">
+            Boarding Pass
+          </span>
+          <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-wide text-neutral-400">
+            Flight {pass.segmentIndex + 1} of {pass.segmentCount}
+          </span>
         </span>
       </div>
 
       {/* Demo warning */}
-      <div className="bg-amber-50 px-5 py-1.5 text-center text-[10px] font-semibold uppercase tracking-widest text-amber-700">
+      <div className="boarding-pass-disclaimer bg-amber-50 px-5 py-1.5 text-center text-[10px] font-semibold uppercase tracking-widest text-amber-700">
         ⚠ Demo only — not a valid travel document ⚠
       </div>
 

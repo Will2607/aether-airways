@@ -33,13 +33,13 @@ export function ConfirmationHeader({ confirmation }: ConfirmationHeaderProps) {
           Booking Confirmed!
         </Typography>
         <Typography variant="body" color="muted">
-          Your trip is booked. Check your email for the full itinerary.
+          Your trip is booked. Save your booking reference to find it in My Trips.
         </Typography>
       </div>
 
       {/* Booking reference */}
       <div className="mx-auto max-w-sm rounded-2xl border border-aether-700/40 bg-aether-900/20 px-6 py-5">
-        <p className="text-xs font-medium uppercase tracking-widest text-aether-400">
+        <p className="text-xs font-medium uppercase tracking-widest text-aether-300">
           Booking reference
         </p>
         <p
@@ -48,7 +48,7 @@ export function ConfirmationHeader({ confirmation }: ConfirmationHeaderProps) {
         >
           {confirmation.bookingRef}
         </p>
-        <p className="mt-2 text-xs text-neutral-500">
+        <p className="mt-2 text-xs text-ink-muted">
           Confirmed on {confirmedDate}
         </p>
       </div>
@@ -61,10 +61,10 @@ export function ConfirmationHeader({ confirmation }: ConfirmationHeaderProps) {
         <button
           type="button"
           onClick={() => window.print()}
-          className="flex items-center gap-1.5 rounded-xl border border-neutral-700 bg-neutral-800/50
-                     px-4 py-2 text-sm font-medium text-neutral-300 hover:border-neutral-600
+          className="flex items-center gap-1.5 rounded-xl border border-line bg-neutral-800/50
+                     px-4 py-2 text-sm font-medium text-neutral-300 hover:border-neutral-400
                      hover:text-white focus-visible:outline-none focus-visible:ring-2
-                     focus-visible:ring-aether-500 transition-colors"
+                     focus-visible:ring-aether-300 transition-colors"
         >
           <PrinterIcon className="h-4 w-4" aria-hidden="true" />
           Print itinerary

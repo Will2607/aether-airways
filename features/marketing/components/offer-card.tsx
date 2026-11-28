@@ -71,7 +71,7 @@ function SecondaryOfferCard({ offer, className }: { offer: Offer; className?: st
     <article
       className={cn(
         "group relative rounded-2xl overflow-hidden bg-card border border-neutral-800",
-        "hover:border-neutral-600 transition-all duration-200",
+        "hover:border-neutral-400 transition-all duration-200",
         className
       )}
     >
@@ -114,7 +114,7 @@ function SecondaryOfferCard({ offer, className }: { offer: Offer; className?: st
 
         <Link
           href={offer.href}
-          className="inline-flex items-center gap-1 text-sm font-medium text-aether-400 hover:text-aether-300 transition-colors focus-visible:outline-none focus-visible:underline"
+          className="inline-flex items-center gap-1 text-sm font-medium text-aether-300 hover:text-aether-200 transition-colors focus-visible:outline-none focus-visible:underline"
         >
           View offer
           <ArrowRightIcon className="h-3.5 w-3.5" aria-hidden="true" />

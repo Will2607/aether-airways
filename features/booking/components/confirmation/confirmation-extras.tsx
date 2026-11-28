@@ -1,6 +1,7 @@
 import { PackageIcon } from "@/shared/icons";
 import { Typography } from "@/shared/ui/typography";
 import { formatCurrency } from "@/features/booking/utils/booking.utils";
+import { formatExtraAudience } from "@/features/booking/utils/extras.utils";
 import { ALL_EXTRAS } from "@/features/booking/mocks/extras.mock";
 import type { BookingConfirmation, ExtraSelection } from "@/features/booking/types";
 
@@ -26,7 +27,7 @@ export function ConfirmationExtras({ confirmation }: ConfirmationExtrasProps) {
     return (
       <section aria-labelledby="conf-extras-heading" className="space-y-3">
         <div className="flex items-center gap-2">
-          <PackageIcon className="h-4 w-4 text-aether-400" aria-hidden="true" />
+          <PackageIcon className="h-4 w-4 text-aether-300" aria-hidden="true" />
           <Typography
             as="h2"
             id="conf-extras-heading"
@@ -36,7 +37,7 @@ export function ConfirmationExtras({ confirmation }: ConfirmationExtrasProps) {
             Extras
           </Typography>
         </div>
-        <p className="text-sm text-neutral-500">No extras selected.</p>
+        <p className="text-sm text-ink-muted">No extras selected.</p>
       </section>
     );
   }
@@ -44,7 +45,7 @@ export function ConfirmationExtras({ confirmation }: ConfirmationExtrasProps) {
   return (
     <section aria-labelledby="conf-extras-heading" className="space-y-3">
       <div className="flex items-center gap-2">
-        <PackageIcon className="h-4 w-4 text-aether-400" aria-hidden="true" />
+        <PackageIcon className="h-4 w-4 text-aether-300" aria-hidden="true" />
         <Typography
           as="h2"
           id="conf-extras-heading"
@@ -59,11 +60,10 @@ export function ConfirmationExtras({ confirmation }: ConfirmationExtrasProps) {
         {selections.map((s) => {
           const label  = resolveLabel(s);
           const price  = resolvePrice(s);
-          const forAll = !s.passengerId;
 
           return (
             <li
-              key={`${s.extraId}-${s.passengerId ?? "booking"}`}
+              key={`${s.extraId}-${s.passengerId || "booking"}`}
               className="flex items-center justify-between rounded-lg border border-neutral-800
                          bg-neutral-950/40 px-4 py-3"
             >
@@ -71,16 +71,12 @@ export function ConfirmationExtras({ confirmation }: ConfirmationExtrasProps) {
                 <p className="text-sm text-neutral-200">
                   {label}
                   {s.quantity > 1 && (
-                    <span className="ml-1 text-neutral-500">× {s.quantity}</span>
+                    <span className="ml-1 text-ink-muted">× {s.quantity}</span>
                   )}
                 </p>
-                {forAll ? (
-                  <p className="text-xs text-neutral-500">Entire booking</p>
-                ) : (
-                  <p className="text-xs text-neutral-500">
-                    Passenger {Number(s.passengerId) + 1}
-                  </p>
-                )}
+                <p className="mt-0.5 text-xs text-ink-muted">
+                  {formatExtraAudience(s.passengerId)}
+                </p>
               </div>
               <p className="text-sm font-medium text-white">
                 {price > 0 ? formatCurrency(price, currency) : "Included"}

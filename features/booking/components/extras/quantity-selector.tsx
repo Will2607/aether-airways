@@ -19,7 +19,7 @@ export function QuantitySelector({
 }: QuantitySelectorProps) {
   const baseBtn = cn(
     "h-7 w-7 rounded-lg border flex items-center justify-center transition-colors duration-150",
-    "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-aether-500",
+    "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-aether-300",
     "disabled:opacity-40 disabled:cursor-not-allowed"
   );
 
@@ -34,7 +34,7 @@ export function QuantitySelector({
         onClick={() => onChange(Math.max(min, value - 1))}
         disabled={value <= min}
         aria-label={`Decrease ${label}`}
-        className={cn(baseBtn, "bg-neutral-800 border-neutral-700 hover:bg-neutral-700 hover:border-neutral-600")}
+        className={cn(baseBtn, "bg-neutral-800 border-line hover:bg-neutral-700 hover:border-neutral-400")}
       >
         <MinusIcon className="h-3 w-3 text-neutral-300" aria-hidden="true" />
       </button>
@@ -53,9 +53,9 @@ export function QuantitySelector({
         onClick={() => onChange(Math.min(max, value + 1))}
         disabled={value >= max}
         aria-label={`Increase ${label}`}
-        className={cn(baseBtn, "bg-aether-900 border-aether-800/60 hover:bg-aether-800 hover:border-aether-700")}
+        className={cn(baseBtn, "bg-aether-900 border-aether-300 hover:bg-aether-800 hover:border-aether-200")}
       >
-        <PlusIcon className="h-3 w-3 text-aether-400" aria-hidden="true" />
+        <PlusIcon className="h-3 w-3 text-aether-300" aria-hidden="true" />
       </button>
     </div>
   );

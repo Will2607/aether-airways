@@ -105,7 +105,7 @@ export function LoyaltySection() {
             <ul className="space-y-2.5 mb-10" aria-label="Programme benefits">
               {LOYALTY_PERKS.map((perk) => (
                 <li key={perk} className="flex items-start gap-3">
-                  <CheckIcon className="h-4 w-4 text-aether-400 mt-0.5 shrink-0" aria-hidden="true" />
+                  <CheckIcon className="h-4 w-4 text-aether-300 mt-0.5 shrink-0" aria-hidden="true" />
                   <Typography variant="body-sm" color="secondary">{perk}</Typography>
                 </li>
               ))}

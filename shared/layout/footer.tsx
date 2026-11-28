@@ -30,7 +30,7 @@ function FooterColumn({
 }) {
   return (
     <nav aria-label={`${title} links`}>
-      <p className="text-xs font-semibold uppercase tracking-widest text-neutral-500 mb-4">
+      <p className="text-xs font-semibold uppercase tracking-widest text-ink-muted mb-4">
         {title}
       </p>
       <ul className="space-y-3">
@@ -38,7 +38,7 @@ function FooterColumn({
           <li key={link.href}>
             <Link
               href={link.href}
-              className="text-sm text-neutral-500 hover:text-white transition-colors duration-200"
+              className="text-sm text-ink-muted hover:text-white transition-colors duration-200"
             >
               {link.label}
             </Link>
@@ -57,7 +57,7 @@ export function Footer() {
   return (
     <footer
       role="contentinfo"
-      className="border-t border-neutral-800/60 bg-surface"
+      className="border-t border-neutral-800/60 bg-surface print:hidden"
     >
       <Container size="xl" className="py-16 lg:py-20">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_3fr]">
@@ -65,7 +65,7 @@ export function Footer() {
           {/* Brand column */}
           <div className="flex flex-col gap-6">
             <Logo size="md" />
-            <p className="text-sm text-neutral-500 leading-relaxed max-w-xs">
+            <p className="text-sm text-ink-muted leading-relaxed max-w-xs">
               Fly beyond the horizon. Premium flights, seamless booking, and
               destinations that inspire.
             </p>
@@ -79,7 +79,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Visit ${APP_NAME} on ${label}`}
-                  className="p-2 rounded-lg text-neutral-600 hover:text-white hover:bg-white/10 transition-all duration-200"
+                  className="p-2 rounded-lg text-ink-muted hover:text-white hover:bg-white/10 transition-all duration-200"
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -98,7 +98,7 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-16 pt-8 border-t border-neutral-800/60 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-neutral-600">
+          <p className="text-xs text-ink-muted">
             © {year} {APP_NAME}. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
@@ -106,7 +106,7 @@ export function Footer() {
               <button
                 key={lang}
                 type="button"
-                className="text-xs text-neutral-600 hover:text-white transition-colors duration-200"
+                className="text-xs text-ink-muted hover:text-white transition-colors duration-200"
                 aria-label={`Switch language to ${lang}`}
               >
                 {lang}

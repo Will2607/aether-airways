@@ -36,7 +36,7 @@ interface BookingChangesListProps {
 export function BookingChangesList({ changes, currency }: BookingChangesListProps) {
   if (changes.length === 0) {
     return (
-      <p className="text-sm text-neutral-600 italic">No changes to show.</p>
+      <p className="text-sm text-ink-muted italic">No changes to show.</p>
     );
   }
 
@@ -45,20 +45,20 @@ export function BookingChangesList({ changes, currency }: BookingChangesListProp
       {changes.map((change) => (
         <li key={change.id} className="flex items-start gap-3 py-3">
           <div className="flex-1 min-w-0 space-y-0.5">
-            <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
+            <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
               {TYPE_LABELS[change.type] ?? change.type}
             </p>
             <p className="text-sm text-neutral-200">{change.label}</p>
-            <p className="text-xs text-neutral-600">
+            <p className="text-xs text-ink-muted">
               <span className="line-through">{change.previousValue}</span>
-              <span className="mx-1.5 text-neutral-700">→</span>
+              <span className="mx-1.5 text-ink-muted">→</span>
               <span className="text-neutral-400">{change.nextValue}</span>
             </p>
           </div>
           <PricePill amount={change.priceDifference} />
         </li>
       ))}
-      <li className="pt-2 text-right text-xs text-neutral-600">{currency}</li>
+      <li className="pt-2 text-right text-xs text-ink-muted">{currency}</li>
     </ul>
   );
 }

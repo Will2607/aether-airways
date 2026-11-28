@@ -10,14 +10,14 @@ const chipVariants = cva(
   [
     "inline-flex items-center gap-1.5 rounded-full font-medium",
     "border transition-all duration-150 cursor-pointer select-none",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-500",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-300",
     "disabled:opacity-40 disabled:cursor-not-allowed",
   ].join(" "),
   {
     variants: {
       selected: {
         true:  "bg-aether-500 text-white border-transparent shadow-[0_0_12px_rgba(26,75,245,0.35)]",
-        false: "bg-elevated text-neutral-400 border-neutral-700 hover:text-white hover:border-neutral-500 hover:bg-neutral-700/50",
+        false: "bg-elevated text-neutral-400 border-line hover:text-white hover:border-neutral-400 hover:bg-neutral-700/50",
       },
       size: {
         sm: "h-7  px-3   text-xs",
@@ -79,7 +79,7 @@ export function Chip({
             "rounded-full p-0.5 -mr-0.5 transition-colors",
             selected
               ? "hover:bg-white/20"
-              : "hover:bg-neutral-600 text-neutral-500 hover:text-white"
+              : "hover:bg-neutral-600 text-ink-muted hover:text-white"
           )}
         >
           <XIcon className="h-3 w-3" aria-hidden="true" />

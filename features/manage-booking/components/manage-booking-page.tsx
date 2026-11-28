@@ -82,7 +82,7 @@ function ManageBookingContent({ bookingRef }: { bookingRef: string }) {
         {/* Title */}
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-aether-900/40" aria-hidden="true">
-            <SettingsIcon className="h-5 w-5 text-aether-400" />
+            <SettingsIcon className="h-5 w-5 text-aether-300" />
           </div>
           <div>
             <Typography as="h1" variant="heading-xl" className="text-white">

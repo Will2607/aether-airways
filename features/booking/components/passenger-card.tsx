@@ -67,7 +67,7 @@ export function PassengerCard({ index, passengerType, label }: PassengerCardProp
         </div>
         <ChevronDownIcon
           className={cn(
-            "h-4 w-4 text-neutral-500 transition-transform duration-300 shrink-0",
+            "h-4 w-4 text-ink-muted transition-transform duration-300 shrink-0",
             open && "rotate-180"
           )}
           aria-hidden="true"

@@ -48,7 +48,7 @@ export function SeatLegend() {
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-3">
         {/* Types */}
         <LegendItem
-          swatchClass="bg-neutral-700 border-neutral-600"
+          swatchClass="bg-neutral-700 border-line"
           label="Standard"
           sublabel="Free"
         />

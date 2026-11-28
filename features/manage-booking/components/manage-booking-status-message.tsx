@@ -17,10 +17,10 @@ export function ManageBookingStatusMessage({
         aria-busy="true"
         className="flex flex-col items-center gap-4 rounded-2xl border border-aether-700/30 bg-aether-900/20 px-6 py-10 text-center"
       >
-        <LoaderIcon className="h-8 w-8 animate-spin text-aether-400" aria-hidden="true" />
+        <LoaderIcon className="h-8 w-8 animate-spin text-aether-300" aria-hidden="true" />
         <div className="space-y-1">
           <p className="font-medium text-white">Saving changes…</p>
-          <p className="text-sm text-neutral-500">
+          <p className="text-sm text-ink-muted">
             Please do not close this page. This will take a moment.
           </p>
         </div>

@@ -22,8 +22,8 @@ export function FareOption({ fare, recommended = false, className, onSelect }: F
       className={cn(
         "flex flex-col gap-3 p-4 rounded-xl border transition-colors duration-200",
         recommended
-          ? "border-aether-500 bg-aether-500/5"
-          : "border-neutral-800 bg-card hover:border-neutral-700",
+          ? "border-aether-300 bg-aether-500/5"
+          : "border-line bg-card hover:border-neutral-400",
         className
       )}
       aria-label={`${brand.name} fare — $${price.amount}`}
@@ -51,7 +51,7 @@ export function FareOption({ fare, recommended = false, className, onSelect }: F
       <ul className="space-y-1" aria-label="Fare features">
         {brand.highlights.map((h) => (
           <li key={h} className="flex items-start gap-2">
-            <CheckIcon className="h-3.5 w-3.5 text-aether-400 mt-0.5 shrink-0" aria-hidden="true" />
+            <CheckIcon className="h-3.5 w-3.5 text-aether-300 mt-0.5 shrink-0" aria-hidden="true" />
             <Typography variant="caption" color="secondary">{h}</Typography>
           </li>
         ))}
@@ -62,7 +62,7 @@ export function FareOption({ fare, recommended = false, className, onSelect }: F
         <span
           className={cn(
             "flex items-center gap-1",
-            brand.isChangeable ? "text-green-400" : "text-neutral-600"
+            brand.isChangeable ? "text-green-400" : "text-ink-muted"
           )}
         >
           {brand.isChangeable ? (
@@ -75,7 +75,7 @@ export function FareOption({ fare, recommended = false, className, onSelect }: F
         <span
           className={cn(
             "flex items-center gap-1",
-            brand.isRefundable ? "text-green-400" : "text-neutral-600"
+            brand.isRefundable ? "text-green-400" : "text-ink-muted"
           )}
         >
           {brand.isRefundable ? (

@@ -26,7 +26,7 @@ export function ManageBookingReview({
         <h2 id="review-heading" className="text-lg font-semibold text-white">
           Review changes
         </h2>
-        <p className="mt-1 text-sm text-neutral-500">
+        <p className="mt-1 text-sm text-ink-muted">
           Confirm all modifications before saving. Your booking will be updated immediately.
         </p>
       </div>
@@ -52,7 +52,7 @@ export function ManageBookingReview({
       <PriceDifferenceSummary diff={priceDiff} currency={currency} />
 
       {/* Demo note */}
-      <p className="text-xs text-neutral-700">
+      <p className="text-xs text-ink-muted">
         This is a demo. No real airline PNR modification occurs. Changes are applied to your local booking record only.
       </p>
 
@@ -73,7 +73,7 @@ export function ManageBookingReview({
             <Button variant="primary" disabled aria-disabled="true">
               Confirm changes
             </Button>
-            <p className="text-sm text-neutral-600">No changes to save.</p>
+            <p className="text-sm text-ink-muted">No changes to save.</p>
           </div>
         )}
       </div>

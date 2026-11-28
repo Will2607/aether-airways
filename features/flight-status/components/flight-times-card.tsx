@@ -21,7 +21,7 @@ function TimeCell({
   return (
     <td className="px-4 py-3 text-right">
       {/* Scheduled — always shown, strikethrough if delayed */}
-      <p className={cn("font-mono text-sm tabular-nums", isDelayed && !actual ? "text-neutral-500 line-through" : "text-white")}>
+      <p className={cn("font-mono text-sm tabular-nums", isDelayed && !actual ? "text-ink-muted line-through" : "text-white")}>
         {displayScheduled}
       </p>
       {/* Estimated — shown when delayed and not yet actual */}
@@ -59,10 +59,10 @@ export function FlightTimesCard({ flight }: FlightTimesCardProps) {
         <table className="w-full text-sm" role="table">
           <thead>
             <tr className="border-b border-neutral-800">
-              <th scope="col" className="px-5 py-2.5 text-left text-xs font-medium text-neutral-500">
+              <th scope="col" className="px-5 py-2.5 text-left text-xs font-medium text-ink-muted">
                 Event
               </th>
-              <th scope="col" className="px-4 py-2.5 text-right text-xs font-medium text-neutral-500">
+              <th scope="col" className="px-4 py-2.5 text-right text-xs font-medium text-ink-muted">
                 Scheduled
               </th>
               <th scope="col" className="px-4 py-2.5 text-right text-xs font-medium text-amber-600">
@@ -77,7 +77,7 @@ export function FlightTimesCard({ flight }: FlightTimesCardProps) {
             <tr>
               <th scope="row" className="px-5 py-3 text-left">
                 <p className="text-sm font-medium text-neutral-200">Departure</p>
-                <p className="text-xs text-neutral-500">{flight.origin.code} — {flight.departureTerminal} · {flight.departureGate}</p>
+                <p className="text-xs text-ink-muted">{flight.origin.code} — {flight.departureTerminal} · {flight.departureGate}</p>
               </th>
               <TimeCell
                 scheduled={flight.scheduledDeparture}
@@ -90,20 +90,20 @@ export function FlightTimesCard({ flight }: FlightTimesCardProps) {
                   <p className="font-mono text-xs font-semibold tabular-nums text-amber-400">
                     {formatTime(flight.estimatedDeparture)}
                   </p>
-                ) : <p className="text-xs text-neutral-700">—</p>}
+                ) : <p className="text-xs text-ink-muted">—</p>}
               </td>
               <td className="px-4 py-3 text-right">
                 {flight.actualDeparture ? (
                   <p className="font-mono text-xs font-semibold tabular-nums text-emerald-400">
                     {formatTime(flight.actualDeparture)}
                   </p>
-                ) : <p className="text-xs text-neutral-700">—</p>}
+                ) : <p className="text-xs text-ink-muted">—</p>}
               </td>
             </tr>
             <tr>
               <th scope="row" className="px-5 py-3 text-left">
                 <p className="text-sm font-medium text-neutral-200">Arrival</p>
-                <p className="text-xs text-neutral-500">
+                <p className="text-xs text-ink-muted">
                   {flight.destination.code}
                   {flight.arrivalTerminal && ` — ${flight.arrivalTerminal}`}
                   {flight.baggageClaim && ` · Belt ${flight.baggageClaim}`}
@@ -120,14 +120,14 @@ export function FlightTimesCard({ flight }: FlightTimesCardProps) {
                   <p className="font-mono text-xs font-semibold tabular-nums text-amber-400">
                     {formatTime(flight.estimatedArrival)}
                   </p>
-                ) : <p className="text-xs text-neutral-700">—</p>}
+                ) : <p className="text-xs text-ink-muted">—</p>}
               </td>
               <td className="px-4 py-3 text-right">
                 {flight.actualArrival ? (
                   <p className="font-mono text-xs font-semibold tabular-nums text-emerald-400">
                     {formatTime(flight.actualArrival)}
                   </p>
-                ) : <p className="text-xs text-neutral-700">—</p>}
+                ) : <p className="text-xs text-ink-muted">—</p>}
               </td>
             </tr>
           </tbody>
@@ -136,7 +136,7 @@ export function FlightTimesCard({ flight }: FlightTimesCardProps) {
 
       {/* Legend */}
       <div className="flex flex-wrap gap-4 border-t border-neutral-800 px-5 py-3 text-xs">
-        <span className="text-neutral-500">Scheduled: original time</span>
+        <span className="text-ink-muted">Scheduled: original time</span>
         <span className="text-amber-500">Estimated: updated forecast</span>
         <span className="text-emerald-500">Actual: confirmed time</span>
       </div>

@@ -59,7 +59,7 @@ export function CheckInPage() {
             className="flex h-10 w-10 items-center justify-center rounded-xl bg-aether-900/40"
             aria-hidden="true"
           >
-            <PlaneIcon className="h-5 w-5 text-aether-400" />
+            <PlaneIcon className="h-5 w-5 text-aether-300" />
           </div>
           <div>
             <Typography as="h1" variant="heading-xl" className="text-white">
@@ -107,7 +107,7 @@ export function CheckInPage() {
           <div className="space-y-6">
             {/* Booking context chip */}
             <div className="flex items-center gap-3 rounded-xl border border-aether-700/40 bg-aether-900/20 px-4 py-3">
-              <PlaneIcon className="h-4 w-4 text-aether-400" aria-hidden="true" />
+              <PlaneIcon className="h-4 w-4 text-aether-300" aria-hidden="true" />
               <span className="text-sm text-aether-200">
                 Checking in for booking{" "}
                 <span className="font-mono font-semibold">{phase.booking.bookingRef}</span>
@@ -115,7 +115,7 @@ export function CheckInPage() {
               <button
                 type="button"
                 onClick={() => { setPhase({ type: "lookup" }); setLookupError(null); }}
-                className="ml-auto text-xs text-neutral-500 hover:text-white transition-colors"
+                className="ml-auto text-xs text-ink-muted hover:text-white transition-colors"
               >
                 Cancel
               </button>

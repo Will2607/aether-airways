@@ -34,7 +34,7 @@ function AccordionItem({ item, open, onToggle }: AccordionItemProps) {
         className={cn(
           "w-full flex items-center justify-between gap-4 px-6 py-5 text-left",
           "bg-card hover:bg-elevated transition-colors duration-200",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-aether-500"
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-aether-300"
         )}
       >
         <div className="flex items-center gap-3 min-w-0">
@@ -48,7 +48,7 @@ function AccordionItem({ item, open, onToggle }: AccordionItemProps) {
 
         <ChevronDownIcon
           className={cn(
-            "h-5 w-5 text-neutral-500 shrink-0 transition-transform duration-300",
+            "h-5 w-5 text-ink-muted shrink-0 transition-transform duration-300",
             open && "rotate-180"
           )}
           aria-hidden="true"

@@ -37,11 +37,12 @@ export function PassengerExtraRow({
       <div className="min-w-0">
         <Typography
           variant="label-sm"
+          as="p"
           className={cn("font-medium leading-tight", isSelected ? "text-white" : "text-neutral-400")}
         >
           {passenger.label}
         </Typography>
-        <Typography variant="caption" color="muted" className="leading-tight truncate">
+        <Typography variant="caption" as="p" color="muted" className="mt-0.5 leading-tight truncate">
           {passenger.name}
         </Typography>
       </div>
@@ -55,10 +56,10 @@ export function PassengerExtraRow({
           aria-label={ariaLabel}
           className={cn(
             "shrink-0 flex items-center gap-1.5 h-8 px-3 rounded-lg border text-sm font-medium",
-            "transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-500",
+            "transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aether-300",
             isSelected
-              ? "bg-aether-500/20 border-aether-500/50 text-aether-300"
-              : "bg-neutral-800 border-neutral-700 text-neutral-400 hover:border-neutral-500 hover:text-neutral-200"
+              ? "bg-aether-500/20 border-aether-300 text-aether-300"
+              : "bg-neutral-800 border-line text-neutral-400 hover:border-neutral-400 hover:text-neutral-200"
           )}
         >
           {isSelected && <CheckIcon className="h-3.5 w-3.5" aria-hidden="true" />}

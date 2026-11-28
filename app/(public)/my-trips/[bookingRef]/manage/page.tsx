@@ -22,7 +22,7 @@ export default async function ManageBookingPage({ params }: Params) {
     <Suspense
       fallback={
         <div className="flex min-h-screen items-center justify-center">
-          <LoaderIcon className="h-8 w-8 animate-spin text-aether-400" aria-hidden="true" />
+          <LoaderIcon className="h-8 w-8 animate-spin text-aether-300" aria-hidden="true" />
         </div>
       }
     >

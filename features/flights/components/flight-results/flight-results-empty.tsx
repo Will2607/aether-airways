@@ -11,7 +11,7 @@ export function FlightResultsEmpty() {
       aria-live="polite"
     >
       <div className="flex h-20 w-20 items-center justify-center rounded-full bg-elevated">
-        <PlaneIcon className="h-10 w-10 text-neutral-600" aria-hidden="true" />
+        <PlaneIcon className="h-10 w-10 text-ink-muted" aria-hidden="true" />
       </div>
 
       <div>

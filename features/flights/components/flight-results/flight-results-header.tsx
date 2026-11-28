@@ -40,11 +40,11 @@ export function FlightResultsHeader({
           {/* Route summary */}
           <div className="flex items-center gap-3 flex-wrap">
             <div className="flex items-center gap-2">
-              <PlaneIcon className="h-4 w-4 text-aether-400" aria-hidden="true" />
+              <PlaneIcon className="h-4 w-4 text-aether-300" aria-hidden="true" />
               <Typography variant="heading-sm" as="span">
                 {params.origin}
               </Typography>
-              <ArrowRightIcon className="h-4 w-4 text-neutral-600" aria-hidden="true" />
+              <ArrowRightIcon className="h-4 w-4 text-ink-muted" aria-hidden="true" />
               <Typography variant="heading-sm" as="span">
                 {params.destination}
               </Typography>
